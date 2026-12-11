@@ -38,6 +38,15 @@ MUTATIONS = [
  ("E5-a-language-entry-dropped", MOD,
   [("            <da><![CDATA[Dagligt]]></da>\n", "", 1)],
   "the repair lost a language entry"),
+ ("E8-a-pre-repair-key-renamed", MOD,
+  [('<text name="im_enabled_short">', '<text name="im_enabled_shrt">', 1)],
+  "the repair renamed a key, so players lose its text"),
+ ("E9-a-first-entry-dropped-from-an-early-key", MOD,
+  [("            <en><![CDATA[Enable Mod]]></en>\n", "", 1)],
+  "a language entry lost from a key near the top of the file"),
+ ("E10-a-whole-key-lost", MOD,
+  [('<text name="im_diff_3">\n            <en><![CDATA[Hard ($1100)]]></en>', '<text name="im_diff_3_x">\n            <en><![CDATA[Hard ($1100)]]></en>', 1)],
+  "a key is lost under a new name"),
 ]
 
 
