@@ -3407,6 +3407,34 @@
             <tr><![CDATA[uyku sırasında atlanan ödemeler garanti değildir]]></tr>
             <vi><![CDATA[các khoản bị bỏ qua khi ngủ không được đảm bảo]]></vi>
         </text>
+        <text name="im_loan_cost_no_timeguard">
+            <en><![CDATA[no new interest is charged: Time Guard is not installed]]></en>
+            <de><![CDATA[es fallen keine neuen Zinsen an: Time Guard ist nicht installiert]]></de>
+            <fr><![CDATA[aucun nouvel intérêt n'est prélevé : Time Guard n'est pas installé]]></fr>
+            <pl><![CDATA[nowe odsetki nie są naliczane: brak Time Guard]]></pl>
+            <es><![CDATA[no se cobran nuevos intereses: Time Guard no está instalado]]></es>
+            <it><![CDATA[nessun nuovo interesse addebitato: Time Guard non è installato]]></it>
+            <cz><![CDATA[nové úroky se neúčtují: Time Guard není nainstalován]]></cz>
+            <br><![CDATA[nenhum juro novo é cobrado: o Time Guard não está instalado]]></br>
+            <uk><![CDATA[нові відсотки не нараховуються: Time Guard не встановлено]]></uk>
+            <ru><![CDATA[новые проценты не начисляются: Time Guard не установлен]]></ru>
+            <da><![CDATA[der opkræves ingen nye renter: Time Guard er ikke installeret]]></da>
+            <ct><![CDATA[不會收取新的利息：未安裝 Time Guard]]></ct>
+            <ea><![CDATA[no se cobran nuevos intereses: Time Guard no está instalado]]></ea>
+            <fc><![CDATA[aucun nouvel intérêt n'est prélevé : Time Guard n'est pas installé]]></fc>
+            <fi><![CDATA[uutta korkoa ei veloiteta: Time Guard ei ole asennettu]]></fi>
+            <hu><![CDATA[új kamatot nem számítunk fel: a Time Guard nincs telepítve]]></hu>
+            <id><![CDATA[tidak ada bunga baru yang dikenakan: Time Guard belum terpasang]]></id>
+            <jp><![CDATA[新しい利息は発生しません：Time Guard が未導入です]]></jp>
+            <kr><![CDATA[새 이자가 부과되지 않음: Time Guard가 설치되어 있지 않음]]></kr>
+            <nl><![CDATA[er wordt geen nieuwe rente berekend: Time Guard is niet geïnstalleerd]]></nl>
+            <no><![CDATA[det belastes ingen ny rente: Time Guard er ikke installert]]></no>
+            <pt><![CDATA[não são cobrados novos juros: o Time Guard não está instalado]]></pt>
+            <ro><![CDATA[nu se percep dobânzi noi: Time Guard nu este instalat]]></ro>
+            <sv><![CDATA[ingen ny ränta debiteras: Time Guard är inte installerat]]></sv>
+            <tr><![CDATA[yeni faiz uygulanmaz: Time Guard yüklü değil]]></tr>
+            <vi><![CDATA[không tính lãi mới: chưa cài Time Guard]]></vi>
+        </text>
         <text name="im_loan_miss_income_disabled">
             <en><![CDATA[regular income disabled]]></en>
             <de><![CDATA[regelmäßiges Einkommen deaktiviert]]></de>

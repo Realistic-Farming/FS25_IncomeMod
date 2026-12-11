@@ -57,3 +57,10 @@
 
 - [x] Income Report is bound to Right Shift + R (it was unbound). Three rf_live_key_* strings are added with no reader in this mod, and one load-order comment line is removed from `src/main.lua`. (Wizard's #99, merged at e95423fd on 2026-10-13, one PR of his keyboard-defaults wave.)
 - The in-game check is TESTING row 535. Docs by Fred's catch-up (R-51), on Tyson's word of 2026-10-14.
+
+## 2026-12-10: the loan band says when no interest is charged for a missing Time Guard (proposal #106)
+
+- [x] With the experimental opt-in on and no Time Guard, the loan band showed "0.0%/mo" and no reason. It now adds "(no new interest is charged: Time Guard is not installed)", in all 26 languages (`im_loan_cost_no_timeguard`). The lock reason now checks the opt-in first, so the note appears only when installing Time Guard would start the interest. No money changes.
+- [x] The loan interest is per game month and compounds the same over a game year at 1, 3, 15 and 28 days per month (1.08^12, 151.8% a year on Normal); pinned by bar rows. The audit's "ignores days per month" does not hold for the interest; repayment capacity does vary with it (table on #106), which belongs to the economy baseline.
+- [x] Tests: `im_a2_clock_contract_test.lua`, 23 rows; 15 pass on `development` (they pin the clock) and the file stops at the first missing function. Battery `tools/test/mutate_im_a2_clock.py`, 17 of 17.
+- [~] Not proved: in game. The suite has 2 failing rows before and after this change (`MAINT-171` key counts, 203 vs 200 on `development`; 204 with the new key).

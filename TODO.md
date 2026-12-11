@@ -51,3 +51,9 @@
 
 - [x] `modDesc.xml`: IM_INCOME_REPORT on Right Shift + R; `src/main.lua`: one comment line removed.
 - [~] In game (owed): TESTING row 535.
+
+## 2026-12-10: the loan band says when no interest is charged for a missing Time Guard (proposal #106)
+
+- [x] `src/EmergencyLoan.lua`: `isReleasedByGate`, `costLockReason` checks the opt-in first. `src/ui/IncomeReportDialog.lua`: `costNoteText`, appended to the debt line. `modDesc.xml`: one key, 26 languages.
+- [~] Owed: in-game check; decisions on #106 (sleep, the rate on the offer line, loan level and repayment for the economy baseline).
+- [ ] Known gaps: `MAINT-171` counts are stale on `development` (203 keys, test wants 200).

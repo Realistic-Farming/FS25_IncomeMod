@@ -153,10 +153,11 @@ function IncomeReportDialog:updateLoanSection()
         local principal = view.principal or outstanding
         local interest  = view.accruedInterest or (outstanding - (view.principal or outstanding))
         local ratePct   = (view.effectiveMonthlyRate or 0) * 100
-        statusEl:setText(string.format("%s %s   (%s %s · %s %s)   %.1f%%/mo",
+        statusEl:setText(string.format("%s %s   (%s %s · %s %s)   %.1f%%/mo%s",
             g_i18n:getText("im_loan_outstanding"), money(outstanding),
             g_i18n:getText("im_loan_principal"), money(principal),
-            g_i18n:getText("im_loan_interest"), money(interest), ratePct))
+            g_i18n:getText("im_loan_interest"), money(interest), ratePct,
+            IncomeReportDialog.costNoteText(view)))
     elseif not known then
         statusEl:setText(g_i18n:getText("im_loan_fc_unavailable"))
     elseif view.canBorrow == true and offerKnown then
@@ -183,6 +184,18 @@ end
 -- Both the host's rich view and a pure client's cached reply carry these field names.
 
 IncomeReportDialog.UNKNOWN_TEXT = "--"
+
+--- Clock contract (suite theme 1): interest runs on Time Guard's month tick. When Time Guard is
+--- missing the loan charges nothing, so the band says why its rate reads 0.0%. Returns "" for every other state (the opt-in lock keeps its own, older, behaviour).
+function IncomeReportDialog.costNoteText(view)
+    if type(view) ~= "table" or view.costLockReason ~= "NO_TIME_GUARD" then return "" end
+    local key = "im_loan_cost_no_timeguard"
+    if g_i18n == nil then return "" end
+    if g_i18n.hasText ~= nil and not g_i18n:hasText(key) then return "" end
+    local text = g_i18n:getText(key)
+    if text == nil or text == key then return "" end
+    return "   (" .. text .. ")"
+end
 
 local function fcText(key) return g_i18n and g_i18n:getText(key) or key end
 
