@@ -62,4 +62,4 @@
 
 - [x] Income switched off and on again no longer pays the hours or days it was off. Before, the hour and day markers stood still while income was off, so the first poll after it came back counted every hour (up to 24) or day (up to 7) since and paid them at once. Now the first poll after income is on again moves every marker to the clock and pays nothing for the switch; the next hour or day pays one interval. This holds for every writer of the setting: the console commands, the Esc option, SettingsHub and a direct write by another mod. Design origin none.
 - [x] Tests: new bar `IM-T2-reenable_test.lua` (47 rows; 17 fail on `development`), battery `tools/test/mutate_imt2_reenable.py` (12 of 12 killed).
-- [~] Not proved: in game (see the PR).
+- [x] In game: hourly, development pays 5 hours at the switch, the branch pays none (see the PR). [~] Not proved: other doors, daily, multiplayer.
