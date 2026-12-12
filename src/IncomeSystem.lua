@@ -276,9 +276,9 @@ end
 --- live instance, so the next poll counts from the change: the switch pays nothing and
 --- nothing is caught up under the new unit. Kept apart from rebaselineAfterRewind
 --- (RSF-F282), which is a clock correction with its own log line.
-function IncomeSystem:rebaseForScheduleChange(env)
-    self:log("Pay schedule changed (%s): markers moved from Day %d[%d] Hour %d to Day %d[%d] Hour %d, nothing paid for the switch",
-        self.settings:getPayModeName(), self.lastDay, self.lastMonotonicDay, self.lastHour,
+function IncomeSystem:rebaseForScheduleChange(env, reason)
+    self:log("%s (%s): markers moved from Day %d[%d] Hour %d to Day %d[%d] Hour %d, nothing paid for the switch",
+        reason or "Pay schedule changed", self.settings:getPayModeName(), self.lastDay, self.lastMonotonicDay, self.lastHour,
         env.currentDay, env.currentMonotonicDay or -1, env.currentHour)
     self.lastHour         = env.currentHour
     self.lastDay          = env.currentDay
@@ -393,12 +393,29 @@ end
 -- =========================================================
 
 function IncomeSystem:update(dt)
-    if not self.settings.enabled or not self.isInitialized then
+    if not self.isInitialized then
+        return
+    end
+
+    -- IM-T2: remember that income was off. The markers stand still while it is off, so
+    -- the first poll after it is on again would count every hour or day in between.
+    -- Detecting it here, where the payment runs, covers every writer of settings.enabled
+    -- (console, Esc option, SettingsHub, a direct write by another mod).
+    if not self.settings.enabled then
+        self._wasDisabled = true
         return
     end
 
     if not g_currentMission or not g_currentMission.environment then
         return
+    end
+
+    if self._wasDisabled then
+        -- Turning income on starts counting from now: the time it was off pays nothing
+        -- and nothing is caught up (the same rule as a pay schedule change).
+        self._wasDisabled = false
+        local env = g_currentMission.environment
+        self:rebaseForScheduleChange(env, "Income enabled again")
     end
 
     -- Throttle to one check per game-minute to keep overhead minimal
