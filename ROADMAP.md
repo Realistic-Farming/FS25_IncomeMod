@@ -64,3 +64,9 @@
 - [x] The loan interest is per game month and compounds the same over a game year at 1, 3, 15 and 28 days per month (1.08^12, 151.8% a year on Normal); pinned by bar rows. The audit's "ignores days per month" does not hold for the interest; repayment capacity does vary with it (table on #106), which belongs to the economy baseline.
 - [x] Tests: `im_a2_clock_contract_test.lua`, 23 rows; 15 pass on `development` (they pin the clock) and the file stops at the first missing function. Battery `tools/test/mutate_im_a2_clock.py`, 17 of 17.
 - [~] Not proved: in game. The suite has 2 failing rows before and after this change (`MAINT-171` key counts, 203 vs 200 on `development`; 204 with the new key).
+
+## 2026-12-12: turning income on again pays no catch-up (audit IM-T2)
+
+- [x] Income switched off and on again no longer pays the hours or days it was off. Before, the hour and day markers stood still while income was off, so the first poll after it came back counted every hour (up to 24) or day (up to 7) since and paid them at once. Now the first poll after income is on again moves every marker to the clock and pays nothing for the switch; the next hour or day pays one interval. This holds for every writer of the setting: the console commands, the Esc option, SettingsHub and a direct write by another mod. Design origin none.
+- [x] Tests: new bar `IM-T2-reenable_test.lua` (47 rows; 17 fail on `development`), battery `tools/test/mutate_imt2_reenable.py` (12 of 12 killed).
+- [x] In game: hourly, development pays 5 hours at the switch, the branch pays none (see the PR). [~] Not proved: other doors, daily, multiplayer.

@@ -57,3 +57,9 @@
 - [x] `src/EmergencyLoan.lua`: `isReleasedByGate`, `costLockReason` checks the opt-in first. `src/ui/IncomeReportDialog.lua`: `costNoteText`, appended to the debt line. `modDesc.xml`: one key, 26 languages.
 - [~] Owed: in-game check; decisions on #106 (sleep, the rate on the offer line, loan level and repayment for the economy baseline).
 - [ ] Known gaps: `MAINT-171` counts are stale on `development` (203 keys, test wants 200).
+
+## 2026-12-12: turning income on again pays no catch-up (audit IM-T2)
+
+- [x] `src/IncomeSystem.lua` `update`: while income is off it records `_wasDisabled`; the first poll with income on rebases every marker through `rebaseForScheduleChange` (new optional reason text for the log line) and clears the flag. Bar `IM-T2-reenable_test.lua`; battery `tools/test/mutate_imt2_reenable.py`, 12 of 12.
+- [x] In game (hourly, field door): 6 of 6 on the branch, 2 of 6 on development. [~] Owed: daily, multiplayer.
+- [ ] Known gap: a change of `enabled` made and undone between two polls leaves the markers as they were; polls run every frame, so nothing is lost there.
