@@ -51,3 +51,9 @@
 
 - [x] `modDesc.xml`: IM_INCOME_REPORT on Right Shift + R; `src/main.lua`: one comment line removed.
 - [~] In game (owed): TESTING row 535.
+
+## 2026-12-12: turning income on again pays no catch-up (audit IM-T2)
+
+- [x] `src/IncomeSystem.lua` `update`: while income is off it records `_wasDisabled`; the first poll with income on rebases every marker through `rebaseForScheduleChange` (new optional reason text for the log line) and clears the flag. Bar `IM-T2-reenable_test.lua`; battery `tools/test/mutate_imt2_reenable.py`, 12 of 12.
+- [~] In game: see the PR.
+- [ ] Known gap: a change of `enabled` made and undone between two polls leaves the markers as they were; polls run every frame, so nothing is lost there.

@@ -57,3 +57,9 @@
 
 - [x] Income Report is bound to Right Shift + R (it was unbound). Three rf_live_key_* strings are added with no reader in this mod, and one load-order comment line is removed from `src/main.lua`. (Wizard's #99, merged at e95423fd on 2026-10-13, one PR of his keyboard-defaults wave.)
 - The in-game check is TESTING row 535. Docs by Fred's catch-up (R-51), on Tyson's word of 2026-10-14.
+
+## 2026-12-12: turning income on again pays no catch-up (audit IM-T2)
+
+- [x] Income switched off and on again no longer pays the hours or days it was off. Before, the hour and day markers stood still while income was off, so the first poll after it came back counted every hour (up to 24) or day (up to 7) since and paid them at once. Now the first poll after income is on again moves every marker to the clock and pays nothing for the switch; the next hour or day pays one interval. This holds for every writer of the setting: the console commands, the Esc option, SettingsHub and a direct write by another mod. Design origin none.
+- [x] Tests: new bar `IM-T2-reenable_test.lua` (47 rows; 17 fail on `development`), battery `tools/test/mutate_imt2_reenable.py` (12 of 12 killed).
+- [~] Not proved: in game (see the PR).
