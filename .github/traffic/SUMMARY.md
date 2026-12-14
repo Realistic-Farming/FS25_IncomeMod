@@ -1,7 +1,7 @@
 # Repository Traffic Dashboard
 
-**Last updated:** 2026-12-05T00:17:48Z
-**Days tracked:** 198 | **Download snapshots:** 656 (hourly)
+**Last updated:** 2026-12-14T00:15:22Z
+**Days tracked:** 199 | **Download snapshots:** 662 (hourly)
 
 ---
 
@@ -11,8 +11,8 @@
 
 | Metric | 14-Day Total | Unique |
 |--------|-------------|--------|
-| Page Views | 53 | 39 |
-| Git Clones | 174 | 85 |
+| Page Views | 60 | 46 |
+| Git Clones | 213 | 70 |
 
 > **Engagement:** 1.3 pages per visitor (14-day avg)
 
@@ -30,9 +30,9 @@
 
 ![Conversion](charts/conversion.png)
 
-> **14-day conversion:** 508 of 39 visitors cloned or downloaded (**1302.5%**)
+> **14-day conversion:** 501 of 46 visitors cloned or downloaded (**1089.1%**)
 >
-> Unique cloners: 85 | Release downloads: 423
+> Unique cloners: 70 | Release downloads: 431
 
 ---
 
@@ -42,9 +42,9 @@
 
 | Channel | Count |
 |---------|-------|
-| Zip Downloads | 423 |
-| Git Clones (14-day) | 174 |
-| **Total Acquisitions** | **597** |
+| Zip Downloads | 431 |
+| Git Clones (14-day) | 213 |
+| **Total Acquisitions** | **644** |
 
 ---
 
@@ -54,8 +54,9 @@
 
 | Source | Views | Unique |
 |--------|-------|--------|
-| github.com | 18 | 15 |
-| Google | 15 | 13 |
+| Google | 21 | 19 |
+| github.com | 16 | 12 |
+| Bing | 1 | 1 |
 | kingmods.net | 1 | 1 |
 | search.brave.com | 1 | 1 |
 
@@ -68,7 +69,7 @@
 | Metric | Current |
 |--------|---------|
 | Stars | 6 |
-| Forks | 3 |
+| Forks | 4 |
 | Watchers | 0 |
 
 ---
@@ -77,11 +78,11 @@
 
 | Page | Views | Unique |
 |------|-------|--------|
-| `/Realistic-Farming/FS25_IncomeMod` | 46 | 34 |
-| `/Realistic-Farming/FS25_IncomeMod/releases/tag/v2.3.0.0` | 4 | 4 |
+| `/Realistic-Farming/FS25_IncomeMod` | 51 | 40 |
+| `/Realistic-Farming/FS25_IncomeMod/releases/tag/v2.3.0.0` | 4 | 3 |
+| `/Realistic-Farming/FS25_IncomeMod/releases` | 3 | 3 |
 | `/Realistic-Farming/FS25_IncomeMod/commits` | 1 | 1 |
-| `/Realistic-Farming/FS25_IncomeMod/releases` | 1 | 1 |
-| `/Realistic-Farming/FS25_IncomeMod/releases/tag/v2.2.0.0` | 1 | 1 |
+| `/Realistic-Farming/FS25_IncomeMod/pull/89` | 1 | 1 |
 
 ---
 
