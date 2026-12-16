@@ -142,13 +142,8 @@ end
 -- Cost readiness (release gate) - NO fail-open
 -- =========================================================
 
---- The cost elaboration (compounding interest) charges only when the release lock is
---- released/opted-in AND Time Guard is present. An unknown/throwing release decision,
---- unreadable settings, or absent Time Guard => NO new interest (never fail-open). The
---- loan grant / redraw / forecast / repayment stay available regardless.
----@return boolean
-function EmergencyLoan:isCostReady()
-    if getTimeGuard() == nil then return false end
+--- The release gate alone: released or opted in. Unknown or throwing => false (no fail-open).
+function EmergencyLoan:isReleasedByGate()
     if ReleaseGate == nil or type(ReleaseGate.isReleased) ~= "function" then return false end
     local optIn = nil
     if type(ReleaseGate.liveOptIn) == "function" then
@@ -159,10 +154,22 @@ function EmergencyLoan:isCostReady()
     return ok and released == true
 end
 
+--- The cost elaboration (compounding interest) charges only when the release lock is
+--- released/opted-in AND Time Guard is present. An unknown/throwing release decision,
+--- unreadable settings, or absent Time Guard => NO new interest (never fail-open). The
+--- loan grant / redraw / forecast / repayment stay available regardless.
+---@return boolean
+function EmergencyLoan:isCostReady()
+    if getTimeGuard() == nil then return false end
+    return self:isReleasedByGate()
+end
+
 --- A short reason code for the current cost state (for the view's costLockReason).
 function EmergencyLoan:costLockReason()
+    -- The opt-in lock comes first: with it on, installing Time Guard would not start the
+    -- interest, so the missing Time Guard is only the reason once the gate is open.
+    if not self:isReleasedByGate() then return "COST_LOCKED" end
     if getTimeGuard() == nil then return "NO_TIME_GUARD" end
-    if not self:isCostReady() then return "COST_LOCKED" end
     return nil
 end
 
