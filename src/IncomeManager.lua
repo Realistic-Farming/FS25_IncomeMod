@@ -330,7 +330,7 @@ function IncomeManager:update(dt)
 end
 
 -- =========================================================
--- Save (called from saveToXMLFile hook and on delete)
+-- Save (called from the career save hook in main.lua: settings and payment timer)
 -- =========================================================
 
 function IncomeManager:save()
@@ -1171,6 +1171,8 @@ function IncomeManager:delete()
     -- we just drop our handle so it can be GC'd if the session ends)
     self.incomeReportDialog = nil
 
-    self:save()
+    -- No save here: the settings and the payment timer are written when the game saves
+    -- (main.lua, FSCareerMissionInfo.saveToXMLFile). A write on the way out put the timer of
+    -- a session that was never saved next to an older save.
     Logging.info("Income Mod: Shut down cleanly")
 end
