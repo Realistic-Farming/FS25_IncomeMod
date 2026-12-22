@@ -11,7 +11,7 @@
 -- and is not this bench's subject. GUI render, native Event transport and the real money
 -- path remain in-game observations.
 --
---!load: src/ReleaseGate.lua, src/settings/SettingsManager.lua, src/settings/Settings.lua, src/EmergencyLoan.lua, src/EmergencyLoanEvent.lua, src/IncomeManager.lua
+--!load: src/settings/SettingsManager.lua, src/settings/Settings.lua, src/EmergencyLoan.lua, src/EmergencyLoanEvent.lua, src/IncomeManager.lua
 
 local OP = EmergencyLoanController.OP
 

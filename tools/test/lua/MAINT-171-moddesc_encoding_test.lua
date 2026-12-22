@@ -171,4 +171,7 @@ local h = 0.0
 local joined = table.concat(blocks)
 for i = 1, #joined do h = (h * 31 + joined:byte(i)) % 2147483647 end
 T.eq("the 30 R17 im6 keys are all present", count, 30)
-T.eq("and byte-identical to the file before the repair", h, 1895299354)
+-- One deliberate change since: im6_reset_list lost its last clause (the experimental systems default)
+-- when the release gate was removed. The checksum below is the pre-repair one with that single block
+-- replaced; every other im6 block is byte-identical to the file before the repair (was 1895299354).
+T.eq("and byte-identical to the file before the repair, but for the reset list", h, 1677636798)

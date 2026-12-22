@@ -74,3 +74,10 @@
 
 - [x] `EmergencyLoan:onFarmDeleted` (on `FARM_DELETED`, subscribed by `IncomeManager`) and `EmergencyLoan:dropMissingFarms` (at load, only with a farm list to ask) drop the loan and the interest accrual of a farm that is gone, so the next farm with that id starts clean. Bar `IM111-farm_deleted_drops_loan_test.lua`; battery `tools/test/mutate_im111.py`, 11 of 11.
 - [~] Owed: in-game check on a dedicated server (delete a farm that has a loan, create a new one, see its payout untouched).
+
+## 2026-12-22: the release gate is removed
+
+- [x] Removed: `src/ReleaseGate.lua`; `experimentalSystems` from `Settings`, `SettingsManager` (default, load, save), `SettingsHubBridge` and the Reset defaults; `IncomeSetExperimental` and `incomeRelease`; `IncomeSchedule.GATE` and `explanationReleased`; the lock in `EmergencyLoan` (`isReleasedByGate`, `COST_LOCK_SYSTEM`, the `COST_LOCKED` reason). The HUD, report, PDA page and Esc page show the schedule explanation and the typed amount row unconditionally.
+- [x] `modDesc.xml`: `im6_reset_list` loses its last clause in the 26 languages; `SettingsUI` and the console Reset list match.
+- [x] Bar `IM-release_gate_removed_test.lua`; battery `tools/test/mutate_im_gate_removed.py`; the benches and batteries that named the gate are updated.
+- [~] In game (owed): TESTING row.

@@ -10,7 +10,7 @@
 -- horizonEnd, expected income, costs or missingInputs, so a client could not show
 -- the shortage warning or the coverage gaps the brief requires (section 2, :31/:176).
 --
---!load: src/ReleaseGate.lua, src/settings/SettingsManager.lua, src/settings/Settings.lua, src/EmergencyLoan.lua, src/EmergencyLoanEvent.lua, src/IncomeManager.lua, src/ui/IncomeReportDialog.lua
+--!load: src/settings/SettingsManager.lua, src/settings/Settings.lua, src/EmergencyLoan.lua, src/EmergencyLoanEvent.lua, src/IncomeManager.lua, src/ui/IncomeReportDialog.lua
 
 local FARM = 7
 

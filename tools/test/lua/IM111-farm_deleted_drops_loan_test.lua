@@ -14,7 +14,7 @@
 -- Time Guard stand-in (im111_world.lua), the XML files (im113_engine_model.lua), the income
 -- timer (the loan reads only its settings) and the SettingsHub bridge.
 --
---!load: tools/test/lua/im113_engine_model.lua, tools/test/lua/im111_world.lua, src/ReleaseGate.lua, src/settings/SettingsManager.lua, src/settings/Settings.lua, src/EmergencyLoan.lua, src/EmergencyLoanDebtStorage.lua, src/IncomeManager.lua, src/main.lua
+--!load: tools/test/lua/im113_engine_model.lua, tools/test/lua/im111_world.lua, src/settings/SettingsManager.lua, src/settings/Settings.lua, src/EmergencyLoan.lua, src/EmergencyLoanDebtStorage.lua, src/IncomeManager.lua, src/main.lua
 
 local E = Im113Engine
 local PREFIX = EmergencyLoan.ACCRUAL_ID_PREFIX

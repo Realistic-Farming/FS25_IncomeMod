@@ -16,16 +16,15 @@ M = [
  (UI, "line drops the note", 'ratePct,\n            IncomeReportDialog.costNoteText(view)))', 'ratePct, ""))'),
  (UI, "note before the rate", '.1f%%/mo%s",', '.1f%%/mo",'),
  (LOAN, "interest per day of month", "local grown = outstanding * ((1.0 + rate) ^ n - 1.0)", "local grown = outstanding * ((1.0 + rate) ^ n - 1.0) * ((g_currentMission and g_currentMission.environment and g_currentMission.environment.daysPerPeriod) or 1)"),
- (LOAN, "accrues without Time Guard", "if getTimeGuard() == nil then return false end\n    return self:isReleasedByGate()", "return self:isReleasedByGate()"),
+ (LOAN, "accrues without Time Guard", "return getTimeGuard() ~= nil", "return true"),
  (LOAN, "cadence day", 'cadence           = "month"', 'cadence           = "day"'),
  (LOAN, "flow class usage", 'flowClass         = "calendar"', 'flowClass         = "usage"'),
- (LOAN, "lock reason order swapped", 'if not self:isReleasedByGate() then return "COST_LOCKED" end\n    if getTimeGuard() == nil then return "NO_TIME_GUARD" end', 'if getTimeGuard() == nil then return "NO_TIME_GUARD" end\n    if not self:isReleasedByGate() then return "COST_LOCKED" end'),
  (LOAN, "reason lost", 'if getTimeGuard() == nil then return "NO_TIME_GUARD" end\n    return nil', 'if getTimeGuard() == nil then return "COST_LOCKED" end\n    return nil'),
  (LOAN, "simple not compound", "(1.0 + rate) ^ n - 1.0", "rate * n"),
 ]
 def run():
     return subprocess.run(["node", "run-tests.mjs"], cwd=ROOT / "tools/test", capture_output=True, text=True).stdout
-base = run().count("im_a2_clock_contract_test.lua (23 passed, 0 failed)") == 1
+base = run().count("im_a2_clock_contract_test.lua (22 passed, 0 failed)") == 1
 assert base, "the bar must pass unmutated"
 killed = 0
 for f, name, a, b in M:
@@ -34,7 +33,7 @@ for f, name, a, b in M:
     if n != 1: print(f"ANCHOR FAIL ({n}x): {name}"); sys.exit(2)
     try:
         f.write_text(orig.replace(a, b))
-        ok = "im_a2_clock_contract_test.lua (23 passed, 0 failed)" not in run()
+        ok = "im_a2_clock_contract_test.lua (22 passed, 0 failed)" not in run()
     finally:
         f.write_text(orig)
     print(("KILLED  " if ok else "SURVIVED"), name); killed += ok

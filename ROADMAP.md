@@ -84,3 +84,11 @@
 - [x] Tests: new bar `IM111-farm_deleted_drops_loan_test.lua` (31 rows, driven from the real `main.lua` hooks, the real career save and the engine's own delete order; 12 fail on `development`), world model `im111_world.lua`, battery `tools/test/mutate_im111.py` (11 of 11 killed).
 - [~] Not proved in game: deleting a farm on a dedicated server and creating the next one (see the TESTING row).
 - [ ] Not changed: a farm merged into another by the multiplayer to single player conversion keeps its existing handling (`remapMergedFarms`), which runs before the load drop.
+
+## 2026-12-22: the release gate is removed, the systems it held back are always on
+
+- [x] The Experimental Systems switch is gone, as in Soil Fertilizer (#1163) and NPC Favor (#163): the setting, its Esc and SettingsHub row, the `IncomeSetExperimental` console command, the `incomeRelease` status command and `ReleaseGate.lua`. A save that still holds `<experimentalSystems>` is read and ignored, and the next save leaves it out.
+- [x] The two systems it held back now run for everyone: the emergency loan's cost elaboration (the compounding interest; it still needs Time Guard, and without Time Guard nothing accrues and the report band says so) and the typed Esc amount control with the schedule explanation on the HUD, the report and the Esc door page.
+- [x] The console Reset list and the Reset confirm text (26 languages) no longer list the removed default.
+- [x] Tests: `IM-release_gate_removed_test.lua` (15 rows; development fails 10 of them), battery `tools/test/mutate_im_gate_removed.py`, 13 of 13. The benches and batteries that stubbed the gate now state the Time Guard rule alone (IM6-A, IM6-B, IM6-contract, IM-A2, the loan benches, MAINT-171's checksum for the reset text).
+- [~] Not proved: in game.

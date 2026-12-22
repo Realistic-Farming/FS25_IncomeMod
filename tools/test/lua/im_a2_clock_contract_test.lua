@@ -5,7 +5,7 @@
 -- game year at 1, 3, 15 and 28 days per month. Rows B are the change: without Time Guard
 -- the loan charges nothing, and the report band now says so.
 --
---!load: src/settings/SettingsManager.lua, src/settings/Settings.lua, src/ReleaseGate.lua, src/EmergencyLoan.lua, src/ui/IncomeReportDialog.lua
+--!load: src/settings/SettingsManager.lua, src/settings/Settings.lua, src/EmergencyLoan.lua, src/ui/IncomeReportDialog.lua
 
 local NORMAL, HARD = Settings.DIFFICULTY_NORMAL, Settings.DIFFICULTY_HARD
 local function newLoan(diff)
@@ -16,8 +16,6 @@ local function newLoan(diff)
 end
 g_server = {}
 g_timeGuard = {}
-ReleaseGate.isReleased = function(_id, optIn) return optIn == true end
-ReleaseGate.liveOptIn = function() return true end
 
 -- A: twelve monthly settles at any days per month give one game year of interest.
 for _, d in ipairs({ 1, 3, 15, 28 }) do
@@ -56,12 +54,9 @@ local loan = newLoan(NORMAL)
 loan.debts[1] = { principal = 10000, accruedInterest = 0, drawCount = 1, active = true }
 loan:onInterestSettle(1, { boundariesCrossed = 12 })
 T.eq("IMA2 B1 no Time Guard: twelve months add no interest", loan:getOutstanding(1), 10000)
-T.eq("IMA2 B2 opted in, no Time Guard: the reason is NO_TIME_GUARD", loan:costLockReason(), "NO_TIME_GUARD")
-ReleaseGate.liveOptIn = function() return false end
-T.eq("IMA2 B2b opted out: the reason is the lock, not Time Guard (installing it would not start interest)", loan:costLockReason(), "COST_LOCKED")
-ReleaseGate.liveOptIn = function() return true end
+T.eq("IMA2 B2 no Time Guard: the reason is NO_TIME_GUARD", loan:costLockReason(), "NO_TIME_GUARD")
 g_timeGuard = {}
-T.eq("IMA2 B2c opted in with Time Guard: no reason", loan:costLockReason(), nil)
+T.eq("IMA2 B2c with Time Guard: no reason", loan:costLockReason(), nil)
 g_timeGuard = nil
 
 local EN = { im_loan_cost_no_timeguard = "no new interest is charged: Time Guard is not installed",
@@ -70,7 +65,7 @@ g_i18n = { getText = function(_s, k) return EN[k] or k end, hasText = function(_
 T.eq("IMA2 B3 the note is shown for NO_TIME_GUARD",
     IncomeReportDialog.costNoteText({ costLockReason = "NO_TIME_GUARD" }),
     "   (no new interest is charged: Time Guard is not installed)")
-T.eq("IMA2 B4 no note for the opt-in lock", IncomeReportDialog.costNoteText({ costLockReason = "COST_LOCKED" }), "")
+T.eq("IMA2 B4 no note for a reason other than NO_TIME_GUARD", IncomeReportDialog.costNoteText({ costLockReason = "COST_LOCKED" }), "")
 T.eq("IMA2 B5 no note when cost is ready", IncomeReportDialog.costNoteText({ costLockReason = nil }), "")
 T.eq("IMA2 B6 no note for a nil view", IncomeReportDialog.costNoteText(nil), "")
 g_i18n = { getText = function(_s, k) return k end, hasText = function() return false end }

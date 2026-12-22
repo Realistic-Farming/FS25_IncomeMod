@@ -133,7 +133,6 @@ host.settings.showNotifications = false
 host.settings.seasonalEffects = true
 host.settings.incomeMultiplier = 4
 host.settings.showHUD = false
-host.settings.experimentalSystems = true
 host.incomeSystem.lastHour = 2
 local amountBeforeUnconfirmedReset = host.settings.customAmount
 local resetPreview = IncomeSchedule.serve(host, true, { operation = OP.RESET_PREVIEW, revision = 0 })
@@ -153,7 +152,7 @@ T.eq("Reset restores notifications on", host.settings.showNotifications, true)
 T.eq("Reset restores seasonal effects off", host.settings.seasonalEffects, false)
 T.eq("Reset restores multiplier 1x", host.settings.incomeMultiplier, 1)
 T.eq("Reset restores HUD on", host.settings.showHUD, true)
-T.eq("Reset restores experimental systems off", host.settings.experimentalSystems, false)
+T.eq("Reset leaves no experimental systems field", tostring(host.settings.experimentalSystems), "nil")
 
 -- The SettingsHub rows are the registered definitions, read in the entry-point bar
 -- (IM6-A-host_authority_test.lua A15, A16 and group H), not a local table.

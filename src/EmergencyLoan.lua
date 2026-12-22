@@ -13,7 +13,7 @@
 -- F130 repairs over the early version: the forecast reads the REAL provider contracts
 -- (WorkerCosts payroll + TaxMod tax) instead of guessed fields; sizing is half a
 -- period's expected gross (or 10000), not 14 literal days; interest compounds TOTAL
--- outstanding (not principal-only); the cost lock is read through ReleaseGate.isReleased
+-- outstanding (not principal-only); the interest charges only while Time Guard is present
 -- (no fail-open); debt persists standalone via an own debt XML; and a player request /
 -- quote / accept path with farm-manager rights replaces the old unguarded grant.
 -- The owner Event lives in EmergencyLoanEvent.lua; own-XML persistence in
@@ -52,8 +52,6 @@ EmergencyLoan.MODULE_ID = "IncomeMod_EmergencyLoan"
 -- Time Guard accrual id prefix (farm-scoped).
 EmergencyLoan.ACCRUAL_ID_PREFIX = "IncomeMod_emergencyInterest_farm"
 EmergencyLoan.ACCRUAL_PRIORITY = 90
--- The release-gate system id for the cost elaboration (interest/escalation).
-EmergencyLoan.COST_LOCK_SYSTEM = "c3_loan_elaboration"
 -- Public view contract version.
 EmergencyLoan.VIEW_VERSION = 1
 EmergencyLoan.READINESS = { LOADING = "LOADING", READY = "READY", UNAVAILABLE = "UNAVAILABLE" }
@@ -139,36 +137,19 @@ function EmergencyLoan:unregisterInterestAccrual(farmId)
 end
 
 -- =========================================================
--- Cost readiness (release gate) - NO fail-open
+-- Cost readiness - NO fail-open
 -- =========================================================
 
---- The release gate alone: released or opted in. Unknown or throwing => false (no fail-open).
-function EmergencyLoan:isReleasedByGate()
-    if ReleaseGate == nil or type(ReleaseGate.isReleased) ~= "function" then return false end
-    local optIn = nil
-    if type(ReleaseGate.liveOptIn) == "function" then
-        local ok, value = pcall(ReleaseGate.liveOptIn)
-        if ok then optIn = value end
-    end
-    local ok, released = pcall(ReleaseGate.isReleased, EmergencyLoan.COST_LOCK_SYSTEM, optIn)
-    return ok and released == true
-end
-
---- The cost elaboration (compounding interest) charges only when the release lock is
---- released/opted-in AND Time Guard is present. An unknown/throwing release decision,
---- unreadable settings, or absent Time Guard => NO new interest (never fail-open). The
---- loan grant / redraw / forecast / repayment stay available regardless.
+--- The cost elaboration (compounding interest) charges only when Time Guard is present.
+--- An absent Time Guard => NO new interest (never fail-open). The loan grant / redraw /
+--- forecast / repayment stay available regardless.
 ---@return boolean
 function EmergencyLoan:isCostReady()
-    if getTimeGuard() == nil then return false end
-    return self:isReleasedByGate()
+    return getTimeGuard() ~= nil
 end
 
 --- A short reason code for the current cost state (for the view's costLockReason).
 function EmergencyLoan:costLockReason()
-    -- The opt-in lock comes first: with it on, installing Time Guard would not start the
-    -- interest, so the missing Time Guard is only the reason once the gate is open.
-    if not self:isReleasedByGate() then return "COST_LOCKED" end
     if getTimeGuard() == nil then return "NO_TIME_GUARD" end
     return nil
 end
