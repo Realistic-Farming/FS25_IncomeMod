@@ -330,7 +330,7 @@ function IncomeManager:update(dt)
 end
 
 -- =========================================================
--- Save (called from saveToXMLFile hook and on delete)
+-- Save (called from the career save hook in main.lua: settings and payment timer)
 -- =========================================================
 
 function IncomeManager:save()
@@ -410,12 +410,41 @@ function IncomeManager:loadEmergencyDebt()
         loan:remapMergedFarms(fm.mergedFarms)
     end
 
+    -- A farm that is not in the game any more takes its loan with it (a farm deleted while
+    -- this mod was absent, or before the loan followed the farm). Only when the farm list is
+    -- there to ask: a debt is never dropped on a guess.
+    if fm ~= nil and fm.getFarmById ~= nil and type(fm.farms) == "table" and #fm.farms > 0 then
+        loan:dropMissingFarms(function(farmId) return fm:getFarmById(farmId) ~= nil end)
+    end
+
+    -- A farm deleted while the game runs: the game says so with FARM_DELETED.
+    self:subscribeFarmDeleted()
+
     -- Re-register the month-cadence accrual for restored positive debt.
     for farmId, d in pairs(loan.debts) do
         if d.active and ((d.principal or 0) + (d.accruedInterest or 0)) > 0 then
             loan:registerInterestAccrual(farmId)
         end
     end
+end
+
+--- The game announces a deleted farm with FARM_DELETED (FarmManager:destroyFarm, after the
+--- farm is out of the farm list). The loan is server-owned, so only the server listens.
+function IncomeManager:subscribeFarmDeleted()
+    if self._farmDeletedSubscribed then return end
+    if g_messageCenter == nil or MessageType == nil or MessageType.FARM_DELETED == nil then return end
+    g_messageCenter:subscribe(MessageType.FARM_DELETED, self.onFarmDeletedMessage, self)
+    self._farmDeletedSubscribed = true
+end
+
+---@param farmId number
+function IncomeManager:onFarmDeletedMessage(farmId)
+    local loan = self.emergencyLoan
+    if loan == nil or farmId == nil then return end
+    -- A message for a farm that is still in the game is not a deletion: its debt stays.
+    local fm = g_farmManager
+    if fm ~= nil and fm.getFarmById ~= nil and fm:getFarmById(farmId) ~= nil then return end
+    loan:onFarmDeleted(farmId)
 end
 
 --- Persist the debt to its isolated XML (server-only). Called from the active career
@@ -1049,6 +1078,12 @@ function IncomeManager:requestIncomeSchedule(operation, amountText, mode, revisi
     if g_client == nil or g_client.getServerConnection == nil or IncomeScheduleEvent == nil then
         return false
     end
+    -- The host assigns event ids during client join. A request before this class has
+    -- its id would be dropped by Connection:sendEvent while appearing successful here;
+    -- the waiting VIEW path retries after the mapping arrives.
+    if IncomeScheduleEvent.eventId == nil then
+        return false
+    end
     self._scheduleSequence = (self._scheduleSequence or 0) % IncomeSchedule.MAX_SEQUENCE + 1
     local sequence = self._scheduleSequence
     if onReply ~= nil then self._schedulePending[sequence] = onReply end
@@ -1135,6 +1170,10 @@ function IncomeManager:delete()
     -- and end with the mission; the debt revision persists in the save, so a token from
     -- before a reload can never be accepted after it.
     self._loanSessions = nil
+    if self._farmDeletedSubscribed and g_messageCenter ~= nil and MessageType ~= nil then
+        g_messageCenter:unsubscribe(MessageType.FARM_DELETED, self)
+        self._farmDeletedSubscribed = false
+    end
     -- IM-6: pending schedule callbacks belong to this mission.
     self._schedulePending = {}
 
@@ -1165,6 +1204,8 @@ function IncomeManager:delete()
     -- we just drop our handle so it can be GC'd if the session ends)
     self.incomeReportDialog = nil
 
-    self:save()
+    -- No save here: the settings and the payment timer are written when the game saves
+    -- (main.lua, FSCareerMissionInfo.saveToXMLFile). A write on the way out put the timer of
+    -- a session that was never saved next to an older save.
     Logging.info("Income Mod: Shut down cleanly")
 end

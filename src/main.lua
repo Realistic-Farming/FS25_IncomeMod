@@ -22,12 +22,10 @@ IncomeModModName = IncomeModModName or g_currentModName or "FS25_IncomeMod"
 local modDirectory = IncomeModModDirectory
 local modName = IncomeModModName
 
--- Load order matters: Settings before UI, UI before Core
 source(modDirectory .. "src/integrations/OptionScalingResolver.lua")
 source(modDirectory .. "src/settings/SettingsManager.lua")
 source(modDirectory .. "src/settings/Settings.lua")
 source(modDirectory .. "src/settings/SettingsGUI.lua")
-source(modDirectory .. "src/ReleaseGate.lua")
 source(modDirectory .. "src/utils/UIHelper.lua")
 source(modDirectory .. "src/settings/SettingsUI.lua")
 source(modDirectory .. "src/settings/SettingsHubBridge.lua")
@@ -169,18 +167,20 @@ function incomeMouseHandler:mouseEvent(posX, posY, isDown, isUp, button, eventUs
 end
 addModEventListener(incomeMouseHandler)
 
--- Auto-save timer state on every game save (prevents missed/double payments on reload)
-Mission00.saveToXMLFile = Utils.appendedFunction(Mission00.saveToXMLFile, function(mission, xmlFilename)
+-- Everything the mod keeps in the save is written here, in the career-save window.
+-- The game writes each save into a folder of its own that holds only the files written
+-- while it saves, and it calls FSCareerMissionInfo:saveToXMLFile once for it with that
+-- folder already set. The game has no Mission00.saveToXMLFile, so a hook on it never ran
+-- and the settings and the payment timer were only written when the game quit.
+--   * settings and the payment timer (prevents missed/double payments on reload)
+--   * the HUD layout
+--   * [C3/F130] the emergency debt, in its isolated XML (server-only inside the method)
+FSCareerMissionInfo.saveToXMLFile = Utils.appendedFunction(FSCareerMissionInfo.saveToXMLFile, function(missionInfo)
     if im then
         im:save()
         if im.incomeHUD then im.incomeHUD:saveLayout() end
+        im:saveEmergencyDebt(missionInfo)
     end
-end)
-
--- [C3/F130] Persist the emergency debt to its isolated XML in the active career-save
--- window (preserving the timer/settings/HUD work above). Server-only inside the method.
-FSCareerMissionInfo.saveToXMLFile = Utils.appendedFunction(FSCareerMissionInfo.saveToXMLFile, function(missionInfo)
-    if im then im:saveEmergencyDebt(missionInfo) end
 end)
 
 -- =========================================================
@@ -223,17 +223,6 @@ end
 
 getfenv(0)["income"]        = income
 getfenv(0)["incomeStatus"]  = incomeStatus
-
-function incomeRelease()
-    local s = getSettings()
-    if s then
-        print(ReleaseGate and ReleaseGate.status(s:allowsExperimentalSystems()) or "Release gate not loaded")
-    else
-        print("Income Mod not initialized")
-    end
-end
-
-getfenv(0)["incomeRelease"] = incomeRelease
 
 getfenv(0)["incomeEnable"]  = function()
     local gui = getGUI()

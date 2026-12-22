@@ -12,7 +12,7 @@
 -- and the report showed "no loan" forever. The engine actor resolution itself
 -- (userManager / farm manager rights) is stubbed; it is not the subject here.
 --
---!load: src/ReleaseGate.lua, src/settings/SettingsManager.lua, src/settings/Settings.lua, src/EmergencyLoan.lua, src/EmergencyLoanEvent.lua, src/IncomeManager.lua, src/ui/IncomeReportDialog.lua
+--!load: src/settings/SettingsManager.lua, src/settings/Settings.lua, src/EmergencyLoan.lua, src/EmergencyLoanEvent.lua, src/IncomeManager.lua, src/ui/IncomeReportDialog.lua
 
 local OP = EmergencyLoanController.OP
 local FARM = 7

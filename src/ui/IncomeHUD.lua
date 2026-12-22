@@ -491,8 +491,8 @@ function IncomeHUD:drawPanel()
     local histCount  = math.min(#sys.paymentHistory, IncomeHUD.MAX_HISTORY_ROWS)
     local showMult   = not waiting and s:getMultiplierValue() > 1
     local showSeason = not waiting and s.seasonalEffects
-    -- IM-6, LOCKED behind im6_income_schedule: the amount applies to every active farm.
-    local showFarms  = not waiting and IncomeSchedule.explanationReleased()
+    -- IM-6: the amount applies to every active farm.
+    local showFarms  = not waiting
 
     local nRows = 6
         + (showMult   and 1 or 0)

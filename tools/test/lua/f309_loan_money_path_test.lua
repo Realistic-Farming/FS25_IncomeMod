@@ -15,7 +15,7 @@
 -- counted), the StateLedger bridge (delivers the reload snapshot), FSBaseMission
 -- (the engine function the teardown hook appends to) and Utils.appendedFunction.
 --
---!load: src/ReleaseGate.lua, src/settings/SettingsManager.lua, src/settings/Settings.lua, src/EmergencyLoan.lua, src/EmergencyLoanEvent.lua, src/IncomeManager.lua
+--!load: src/settings/SettingsManager.lua, src/settings/Settings.lua, src/EmergencyLoan.lua, src/EmergencyLoanEvent.lua, src/IncomeManager.lua
 
 local C  = EmergencyLoanController
 local OP = C.OP
@@ -56,8 +56,6 @@ local function newWorld(cash)
         self.registered[#self.registered + 1] = id; self.spec = spec; return true
     end
     function g_timeGuard:unregisterAccrual(id) self.unregistered[#self.unregistered + 1] = id end
-    ReleaseGate.isReleased = function(_id, optIn) return optIn == true end
-    ReleaseGate.liveOptIn = function() return true end
     local farm = { money = cash }
     function farm:isUserFarmManager(userId) return world.managers[userId] == true end
     world.farm = farm
@@ -231,10 +229,11 @@ do
     loan:onInterestSettle(FARM, { boundariesCrossed = 1 })
     T.ok("B1 interest grew", loan.debts[FARM].accruedInterest > 0)
     T.eq("B2 the settle advanced the revision", loan.debts[FARM].revision, 6)
-    ReleaseGate.isReleased = function() return false end   -- cost locked: no growth
+    local keepTimeGuard = g_timeGuard
+    g_timeGuard = nil   -- no Time Guard: the cost is not ready, so nothing grows
     loan:onInterestSettle(FARM, { boundariesCrossed = 1 })
     T.eq("B3 a settle that grew nothing left the revision alone", loan.debts[FARM].revision, 6)
-    ReleaseGate.isReleased = function(_id, optIn) return optIn == true end
+    g_timeGuard = keepTimeGuard
 end
 
 -- ══════════════════════════════════════════════════════════════════════════════

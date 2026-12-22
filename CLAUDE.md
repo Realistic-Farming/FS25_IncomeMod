@@ -210,8 +210,8 @@ Global reference: `g_IncomeManager` (set via `getfenv(0)`).
 | `Mission00.load` | Create `IncomeManager` instance |
 | `Mission00.loadMission00Finished` | Post-load init, load timer state |
 | `FSBaseMission.update` | Per-frame update (minute-tick polling) |
-| `FSBaseMission.delete` | Cleanup, save settings |
-| `Mission00.saveToXMLFile` | Save timer state (lastHour/lastDay) |
+| `FSBaseMission.delete` | Cleanup (writes nothing: the save is in the career save) |
+| `FSCareerMissionInfo.saveToXMLFile` | Save settings, timer state (lastHour/lastDay), HUD layout and emergency debt into the new save folder |
 
 ### Settings System
 

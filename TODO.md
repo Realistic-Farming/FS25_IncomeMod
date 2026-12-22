@@ -46,3 +46,38 @@
 
 - [x] `src/settings/SettingsHubBridge.lua` `applyChange`: save behind `g_server ~= nil`. Bar `IM6-A-host_authority_test.lua` group M; battery `tools/test/mutate_maint253.py`, 1 of 1.
 - [~] In game (owed): TESTING row 513.
+
+## 2026-10-14: keyboard defaults (Wizard, #99)
+
+- [x] `modDesc.xml`: IM_INCOME_REPORT on Right Shift + R; `src/main.lua`: one comment line removed.
+- [~] In game (owed): TESTING row 535.
+
+## 2026-12-10: the loan band says when no interest is charged for a missing Time Guard (proposal #106)
+
+- [x] `src/EmergencyLoan.lua`: `isReleasedByGate`, `costLockReason` checks the opt-in first. `src/ui/IncomeReportDialog.lua`: `costNoteText`, appended to the debt line. `modDesc.xml`: one key, 26 languages.
+- [~] Owed: in-game check; decisions on #106 (sleep, the rate on the offer line, loan level and repayment for the economy baseline).
+- [ ] Known gaps: `MAINT-171` counts are stale on `development` (203 keys, test wants 200).
+
+## 2026-12-12: turning income on again pays no catch-up (audit IM-T2)
+
+- [x] `src/IncomeSystem.lua` `update`: while income is off it records `_wasDisabled`; the first poll with income on rebases every marker through `rebaseForScheduleChange` (new optional reason text for the log line) and clears the flag. Bar `IM-T2-reenable_test.lua`; battery `tools/test/mutate_imt2_reenable.py`, 12 of 12.
+- [x] In game (hourly, field door): 6 of 6 on the branch, 2 of 6 on development. [~] Owed: daily, multiplayer.
+- [ ] Known gap: a change of `enabled` made and undone between two polls leaves the markers as they were; polls run every frame, so nothing is lost there.
+
+## 2026-12-22: the settings and the payment timer are written when the game saves (issue #113)
+
+- [x] `src/main.lua`: the settings, the payment timer, the HUD layout and the emergency debt are written in the `FSCareerMissionInfo.saveToXMLFile` hook (the old `Mission00.saveToXMLFile` hook never ran). `IncomeManager:delete` writes nothing. Bar `IM113-career_save_writes_state_test.lua`; battery `tools/test/mutate_im113.py`, 10 of 10.
+- [~] Owed: in-game check (save, reload, both files in the new folder), multiplayer and a dedicated server.
+- [ ] Known gap: issue #112 (the debt is forgiven when the mod is absent for one save) is a separate decision and not part of this.
+
+## 2026-12-22: a deleted farm takes its emergency loan with it (issue #111)
+
+- [x] `EmergencyLoan:onFarmDeleted` (on `FARM_DELETED`, subscribed by `IncomeManager`) and `EmergencyLoan:dropMissingFarms` (at load, only with a farm list to ask) drop the loan and the interest accrual of a farm that is gone, so the next farm with that id starts clean. Bar `IM111-farm_deleted_drops_loan_test.lua`; battery `tools/test/mutate_im111.py`, 11 of 11.
+- [~] Owed: in-game check on a dedicated server (delete a farm that has a loan, create a new one, see its payout untouched).
+
+## 2026-12-22: the release gate is removed
+
+- [x] Removed: `src/ReleaseGate.lua`; `experimentalSystems` from `Settings`, `SettingsManager` (default, load, save), `SettingsHubBridge` and the Reset defaults; `IncomeSetExperimental` and `incomeRelease`; `IncomeSchedule.GATE` and `explanationReleased`; the lock in `EmergencyLoan` (`isReleasedByGate`, `COST_LOCK_SYSTEM`, the `COST_LOCKED` reason). The HUD, report, PDA page and Esc page show the schedule explanation and the typed amount row unconditionally.
+- [x] `modDesc.xml`: `im6_reset_list` loses its last clause in the 26 languages; `SettingsUI` and the console Reset list match.
+- [x] Bar `IM-release_gate_removed_test.lua`; battery `tools/test/mutate_im_gate_removed.py`; the benches and batteries that named the gate are updated.
+- [~] In game (owed): TESTING row.

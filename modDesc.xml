@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no" ?>
 <modDesc descVersion="92">
     <author>TisonK</author>
-    <version>2.3.0.0</version>
+    <version>2.3.1.0</version>
     <modName>FS25_IncomeMod</modName>
     <title>
         <en><![CDATA[Income Mod]]></en>
@@ -3407,6 +3407,34 @@
             <tr><![CDATA[uyku sırasında atlanan ödemeler garanti değildir]]></tr>
             <vi><![CDATA[các khoản bị bỏ qua khi ngủ không được đảm bảo]]></vi>
         </text>
+        <text name="im_loan_cost_no_timeguard">
+            <en><![CDATA[no new interest is charged: Time Guard is not installed]]></en>
+            <de><![CDATA[es fallen keine neuen Zinsen an: Time Guard ist nicht installiert]]></de>
+            <fr><![CDATA[aucun nouvel intérêt n'est prélevé : Time Guard n'est pas installé]]></fr>
+            <pl><![CDATA[nowe odsetki nie są naliczane: brak Time Guard]]></pl>
+            <es><![CDATA[no se cobran nuevos intereses: Time Guard no está instalado]]></es>
+            <it><![CDATA[nessun nuovo interesse addebitato: Time Guard non è installato]]></it>
+            <cz><![CDATA[nové úroky se neúčtují: Time Guard není nainstalován]]></cz>
+            <br><![CDATA[nenhum juro novo é cobrado: o Time Guard não está instalado]]></br>
+            <uk><![CDATA[нові відсотки не нараховуються: Time Guard не встановлено]]></uk>
+            <ru><![CDATA[новые проценты не начисляются: Time Guard не установлен]]></ru>
+            <da><![CDATA[der opkræves ingen nye renter: Time Guard er ikke installeret]]></da>
+            <ct><![CDATA[不會收取新的利息：未安裝 Time Guard]]></ct>
+            <ea><![CDATA[no se cobran nuevos intereses: Time Guard no está instalado]]></ea>
+            <fc><![CDATA[aucun nouvel intérêt n'est prélevé : Time Guard n'est pas installé]]></fc>
+            <fi><![CDATA[uutta korkoa ei veloiteta: Time Guard ei ole asennettu]]></fi>
+            <hu><![CDATA[új kamatot nem számítunk fel: a Time Guard nincs telepítve]]></hu>
+            <id><![CDATA[tidak ada bunga baru yang dikenakan: Time Guard belum terpasang]]></id>
+            <jp><![CDATA[新しい利息は発生しません：Time Guard が未導入です]]></jp>
+            <kr><![CDATA[새 이자가 부과되지 않음: Time Guard가 설치되어 있지 않음]]></kr>
+            <nl><![CDATA[er wordt geen nieuwe rente berekend: Time Guard is niet geïnstalleerd]]></nl>
+            <no><![CDATA[det belastes ingen ny rente: Time Guard er ikke installert]]></no>
+            <pt><![CDATA[não são cobrados novos juros: o Time Guard não está instalado]]></pt>
+            <ro><![CDATA[nu se percep dobânzi noi: Time Guard nu este instalat]]></ro>
+            <sv><![CDATA[ingen ny ränta debiteras: Time Guard är inte installerat]]></sv>
+            <tr><![CDATA[yeni faiz uygulanmaz: Time Guard yüklü değil]]></tr>
+            <vi><![CDATA[không tính lãi mới: chưa cài Time Guard]]></vi>
+        </text>
         <text name="im_loan_miss_income_disabled">
             <en><![CDATA[regular income disabled]]></en>
             <de><![CDATA[regelmäßiges Einkommen deaktiviert]]></de>
@@ -3801,32 +3829,32 @@
             <vi><![CDATA[Đổi chế độ trả?]]></vi>
         </text>
         <text name="im6_reset_list">
-            <en><![CDATA[A full Reset returns every Income Mod setting to its default: income on, Normal difficulty, Hourly, 1x, the difficulty amount, seasonal effects off, notifications on, HUD on, debug off, experimental systems off.]]></en>
-            <de><![CDATA[Ein vollständiges Zurücksetzen stellt jede Einstellung von Income Mod auf den Standard zurück: Einkommen an, Schwierigkeit Normal, Stündlich, 1x, Betrag des Schwierigkeitsgrads, saisonale Effekte aus, Benachrichtigungen an, HUD an, Debug aus, experimentelle Systeme aus.]]></de>
-            <fr><![CDATA[Une réinitialisation complète rétablit chaque paramètre d'Income Mod à sa valeur par défaut : revenu activé, difficulté Normale, horaire, 1x, montant de la difficulté, effets saisonniers désactivés, notifications activées, HUD activé, débogage désactivé, systèmes expérimentaux désactivés.]]></fr>
-            <pl><![CDATA[Pełny reset przywraca domyślne wartości wszystkich ustawień Income Mod: dochód włączony, trudność Normalna, godzinowy, 1x, kwota poziomu trudności, efekty sezonowe wyłączone, powiadomienia włączone, HUD włączony, debugowanie wyłączone, systemy eksperymentalne wyłączone.]]></pl>
-            <es><![CDATA[Un restablecimiento completo devuelve cada ajuste de Income Mod a su valor predeterminado: ingresos activados, dificultad Normal, por hora, 1x, importe de la dificultad, efectos estacionales desactivados, notificaciones activadas, HUD activado, depuración desactivada, sistemas experimentales desactivados.]]></es>
-            <it><![CDATA[Un ripristino completo riporta ogni impostazione di Income Mod al valore predefinito: entrate attive, difficoltà Normale, oraria, 1x, importo della difficoltà, effetti stagionali disattivati, notifiche attive, HUD attivo, debug disattivato, sistemi sperimentali disattivati.]]></it>
-            <cz><![CDATA[Úplné obnovení vrátí každé nastavení Income Mod na výchozí hodnotu: příjem zapnutý, obtížnost Normální, hodinový, 1x, částka podle obtížnosti, sezónní efekty vypnuté, oznámení zapnutá, HUD zapnutý, ladění vypnuté, experimentální systémy vypnuté.]]></cz>
-            <br><![CDATA[Uma redefinição completa retorna todas as configurações do Income Mod ao padrão: renda ligada, dificuldade Normal, por hora, 1x, valor da dificuldade, efeitos sazonais desligados, notificações ligadas, HUD ligado, depuração desligada, sistemas experimentais desligados.]]></br>
-            <uk><![CDATA[Повне скидання повертає кожне налаштування Income Mod до типового: дохід увімкнено, складність Нормальна, щогодини, 1x, сума рівня складності, сезонні ефекти вимкнено, сповіщення увімкнено, HUD увімкнено, налагодження вимкнено, експериментальні системи вимкнено.]]></uk>
-            <ru><![CDATA[Полный сброс возвращает каждую настройку Income Mod к значению по умолчанию: доход включён, сложность Нормальная, ежечасно, 1x, сумма уровня сложности, сезонные эффекты выключены, уведомления включены, HUD включён, отладка выключена, экспериментальные системы выключены.]]></ru>
-            <da><![CDATA[En fuld nulstilling sætter alle Income Mod-indstillinger tilbage til standard: indkomst til, sværhedsgrad Normal, hver time, 1x, sværhedsgradens beløb, sæsoneffekter fra, notifikationer til, HUD til, fejlfinding fra, eksperimentelle systemer fra.]]></da>
-            <ct><![CDATA[完整重設會將 Income Mod 的每項設定恢復為預設值：收入開啟、普通難度、每小時、1x、難度金額、季節效果關閉、通知開啟、HUD 開啟、除錯關閉、實驗性系統關閉。]]></ct>
-            <ea><![CDATA[Un restablecimiento completo devuelve cada ajuste de Income Mod a su valor predeterminado: ingresos activados, dificultad Normal, por hora, 1x, monto de la dificultad, efectos estacionales desactivados, notificaciones activadas, HUD activado, depuración desactivada, sistemas experimentales desactivados.]]></ea>
-            <fc><![CDATA[Une réinitialisation complète rétablit chaque paramètre d'Income Mod à sa valeur par défaut : revenu activé, difficulté Normale, horaire, 1x, montant de la difficulté, effets saisonniers désactivés, notifications activées, HUD activé, débogage désactivé, systèmes expérimentaux désactivés.]]></fc>
-            <fi><![CDATA[Täydellinen palautus palauttaa jokaisen Income Modin asetuksen oletukseen: tulot päällä, vaikeustaso Normaali, tunneittain, 1x, vaikeustason summa, kausivaikutukset pois, ilmoitukset päällä, HUD päällä, virheenjäljitys pois, kokeelliset järjestelmät pois.]]></fi>
-            <hu><![CDATA[A teljes visszaállítás az Income Mod minden beállítását alapértékre állítja: jövedelem be, Normál nehézség, óránként, 1x, a nehézségi szint összege, szezonális hatások ki, értesítések be, HUD be, hibakeresés ki, kísérleti rendszerek ki.]]></hu>
-            <id><![CDATA[Reset penuh mengembalikan setiap pengaturan Income Mod ke bawaannya: pendapatan aktif, kesulitan Normal, per jam, 1x, jumlah tingkat kesulitan, efek musiman mati, notifikasi aktif, HUD aktif, debug mati, sistem eksperimental mati.]]></id>
-            <jp><![CDATA[完全リセットでは Income Mod のすべての設定が既定値に戻ります：収入オン、難易度ノーマル、毎時、1x、難易度の金額、季節効果オフ、通知オン、HUD オン、デバッグオフ、実験的システムオフ。]]></jp>
-            <kr><![CDATA[전체 초기화는 Income Mod의 모든 설정을 기본값으로 되돌립니다: 수입 켜짐, 보통 난이도, 매시간, 1x, 난이도 금액, 계절 효과 꺼짐, 알림 켜짐, HUD 켜짐, 디버그 꺼짐, 실험적 시스템 꺼짐.]]></kr>
-            <nl><![CDATA[Een volledige reset zet elke instelling van Income Mod terug naar de standaard: inkomen aan, moeilijkheid Normaal, per uur, 1x, bedrag van de moeilijkheidsgraad, seizoenseffecten uit, meldingen aan, HUD aan, debug uit, experimentele systemen uit.]]></nl>
-            <no><![CDATA[En full tilbakestilling setter alle Income Mod-innstillinger tilbake til standard: inntekt på, vanskelighetsgrad Normal, hver time, 1x, vanskelighetsgradens beløp, sesongeffekter av, varsler på, HUD på, feilsøking av, eksperimentelle systemer av.]]></no>
-            <pt><![CDATA[Uma reposição completa devolve todas as definições do Income Mod ao valor predefinido: rendimento ligado, dificuldade Normal, por hora, 1x, montante da dificuldade, efeitos sazonais desligados, notificações ligadas, HUD ligado, depuração desligada, sistemas experimentais desligados.]]></pt>
-            <ro><![CDATA[O resetare completă readuce fiecare setare Income Mod la valoarea implicită: venit activat, dificultate Normală, orar, 1x, suma dificultății, efecte sezoniere dezactivate, notificări activate, HUD activat, depanare dezactivată, sisteme experimentale dezactivate.]]></ro>
-            <sv><![CDATA[En fullständig återställning sätter varje inställning i Income Mod till standard: inkomst på, svårighetsgrad Normal, varje timme, 1x, svårighetsgradens belopp, säsongseffekter av, aviseringar på, HUD på, felsökning av, experimentella system av.]]></sv>
-            <tr><![CDATA[Tam sıfırlama, Income Mod'un her ayarını varsayılana döndürür: gelir açık, Normal zorluk, saatlik, 1x, zorluk tutarı, mevsimsel etkiler kapalı, bildirimler açık, HUD açık, hata ayıklama kapalı, deneysel sistemler kapalı.]]></tr>
-            <vi><![CDATA[Đặt lại toàn bộ sẽ đưa mọi cài đặt của Income Mod về mặc định: bật thu nhập, độ khó Thường, theo giờ, 1x, số tiền theo độ khó, tắt hiệu ứng mùa, bật thông báo, bật HUD, tắt gỡ lỗi, tắt hệ thống thử nghiệm.]]></vi>
+            <en><![CDATA[A full Reset returns every Income Mod setting to its default: income on, Normal difficulty, Hourly, 1x, the difficulty amount, seasonal effects off, notifications on, HUD on, debug off.]]></en>
+            <de><![CDATA[Ein vollständiges Zurücksetzen stellt jede Einstellung von Income Mod auf den Standard zurück: Einkommen an, Schwierigkeit Normal, Stündlich, 1x, Betrag des Schwierigkeitsgrads, saisonale Effekte aus, Benachrichtigungen an, HUD an, Debug aus.]]></de>
+            <fr><![CDATA[Une réinitialisation complète rétablit chaque paramètre d'Income Mod à sa valeur par défaut : revenu activé, difficulté Normale, horaire, 1x, montant de la difficulté, effets saisonniers désactivés, notifications activées, HUD activé, débogage désactivé.]]></fr>
+            <pl><![CDATA[Pełny reset przywraca domyślne wartości wszystkich ustawień Income Mod: dochód włączony, trudność Normalna, godzinowy, 1x, kwota poziomu trudności, efekty sezonowe wyłączone, powiadomienia włączone, HUD włączony, debugowanie wyłączone.]]></pl>
+            <es><![CDATA[Un restablecimiento completo devuelve cada ajuste de Income Mod a su valor predeterminado: ingresos activados, dificultad Normal, por hora, 1x, importe de la dificultad, efectos estacionales desactivados, notificaciones activadas, HUD activado, depuración desactivada.]]></es>
+            <it><![CDATA[Un ripristino completo riporta ogni impostazione di Income Mod al valore predefinito: entrate attive, difficoltà Normale, oraria, 1x, importo della difficoltà, effetti stagionali disattivati, notifiche attive, HUD attivo, debug disattivato.]]></it>
+            <cz><![CDATA[Úplné obnovení vrátí každé nastavení Income Mod na výchozí hodnotu: příjem zapnutý, obtížnost Normální, hodinový, 1x, částka podle obtížnosti, sezónní efekty vypnuté, oznámení zapnutá, HUD zapnutý, ladění vypnuté.]]></cz>
+            <br><![CDATA[Uma redefinição completa retorna todas as configurações do Income Mod ao padrão: renda ligada, dificuldade Normal, por hora, 1x, valor da dificuldade, efeitos sazonais desligados, notificações ligadas, HUD ligado, depuração desligada.]]></br>
+            <uk><![CDATA[Повне скидання повертає кожне налаштування Income Mod до типового: дохід увімкнено, складність Нормальна, щогодини, 1x, сума рівня складності, сезонні ефекти вимкнено, сповіщення увімкнено, HUD увімкнено, налагодження вимкнено.]]></uk>
+            <ru><![CDATA[Полный сброс возвращает каждую настройку Income Mod к значению по умолчанию: доход включён, сложность Нормальная, ежечасно, 1x, сумма уровня сложности, сезонные эффекты выключены, уведомления включены, HUD включён, отладка выключена.]]></ru>
+            <da><![CDATA[En fuld nulstilling sætter alle Income Mod-indstillinger tilbage til standard: indkomst til, sværhedsgrad Normal, hver time, 1x, sværhedsgradens beløb, sæsoneffekter fra, notifikationer til, HUD til, fejlfinding fra.]]></da>
+            <ct><![CDATA[完整重設會將 Income Mod 的每項設定恢復為預設值：收入開啟、普通難度、每小時、1x、難度金額、季節效果關閉、通知開啟、HUD 開啟、除錯關閉。]]></ct>
+            <ea><![CDATA[Un restablecimiento completo devuelve cada ajuste de Income Mod a su valor predeterminado: ingresos activados, dificultad Normal, por hora, 1x, monto de la dificultad, efectos estacionales desactivados, notificaciones activadas, HUD activado, depuración desactivada.]]></ea>
+            <fc><![CDATA[Une réinitialisation complète rétablit chaque paramètre d'Income Mod à sa valeur par défaut : revenu activé, difficulté Normale, horaire, 1x, montant de la difficulté, effets saisonniers désactivés, notifications activées, HUD activé, débogage désactivé.]]></fc>
+            <fi><![CDATA[Täydellinen palautus palauttaa jokaisen Income Modin asetuksen oletukseen: tulot päällä, vaikeustaso Normaali, tunneittain, 1x, vaikeustason summa, kausivaikutukset pois, ilmoitukset päällä, HUD päällä, virheenjäljitys pois.]]></fi>
+            <hu><![CDATA[A teljes visszaállítás az Income Mod minden beállítását alapértékre állítja: jövedelem be, Normál nehézség, óránként, 1x, a nehézségi szint összege, szezonális hatások ki, értesítések be, HUD be, hibakeresés ki.]]></hu>
+            <id><![CDATA[Reset penuh mengembalikan setiap pengaturan Income Mod ke bawaannya: pendapatan aktif, kesulitan Normal, per jam, 1x, jumlah tingkat kesulitan, efek musiman mati, notifikasi aktif, HUD aktif, debug mati.]]></id>
+            <jp><![CDATA[完全リセットでは Income Mod のすべての設定が既定値に戻ります：収入オン、難易度ノーマル、毎時、1x、難易度の金額、季節効果オフ、通知オン、HUD オン、デバッグオフ。]]></jp>
+            <kr><![CDATA[전체 초기화는 Income Mod의 모든 설정을 기본값으로 되돌립니다: 수입 켜짐, 보통 난이도, 매시간, 1x, 난이도 금액, 계절 효과 꺼짐, 알림 켜짐, HUD 켜짐, 디버그 꺼짐.]]></kr>
+            <nl><![CDATA[Een volledige reset zet elke instelling van Income Mod terug naar de standaard: inkomen aan, moeilijkheid Normaal, per uur, 1x, bedrag van de moeilijkheidsgraad, seizoenseffecten uit, meldingen aan, HUD aan, debug uit.]]></nl>
+            <no><![CDATA[En full tilbakestilling setter alle Income Mod-innstillinger tilbake til standard: inntekt på, vanskelighetsgrad Normal, hver time, 1x, vanskelighetsgradens beløp, sesongeffekter av, varsler på, HUD på, feilsøking av.]]></no>
+            <pt><![CDATA[Uma reposição completa devolve todas as definições do Income Mod ao valor predefinido: rendimento ligado, dificuldade Normal, por hora, 1x, montante da dificuldade, efeitos sazonais desligados, notificações ligadas, HUD ligado, depuração desligada.]]></pt>
+            <ro><![CDATA[O resetare completă readuce fiecare setare Income Mod la valoarea implicită: venit activat, dificultate Normală, orar, 1x, suma dificultății, efecte sezoniere dezactivate, notificări activate, HUD activat, depanare dezactivată.]]></ro>
+            <sv><![CDATA[En fullständig återställning sätter varje inställning i Income Mod till standard: inkomst på, svårighetsgrad Normal, varje timme, 1x, svårighetsgradens belopp, säsongseffekter av, aviseringar på, HUD på, felsökning av.]]></sv>
+            <tr><![CDATA[Tam sıfırlama, Income Mod'un her ayarını varsayılana döndürür: gelir açık, Normal zorluk, saatlik, 1x, zorluk tutarı, mevsimsel etkiler kapalı, bildirimler açık, HUD açık, hata ayıklama kapalı.]]></tr>
+            <vi><![CDATA[Đặt lại toàn bộ sẽ đưa mọi cài đặt của Income Mod về mặc định: bật thu nhập, độ khó Thường, theo giờ, 1x, số tiền theo độ khó, tắt hiệu ứng mùa, bật thông báo, bật HUD, tắt gỡ lỗi.]]></vi>
         </text>
         <text name="im6_reset_after">
             <en><![CDATA[Afterwards:]]></en>
@@ -4277,6 +4305,90 @@
             <tr><![CDATA[Kayıtlı tutar 999999'un üzerinde. Yeni bir tutar ayarlandıktan sonra tekrar 999999'un üzerine çıkarılamaz.]]></tr>
             <vi><![CDATA[Số tiền đã lưu vượt quá 999999. Khi đã đặt số tiền mới, không thể đặt lại cao hơn 999999.]]></vi>
         </text>
+        <text name="rf_live_key_unbound">
+            <en><![CDATA[Unbound]]></en>
+            <de><![CDATA[Nicht belegt]]></de>
+            <fr><![CDATA[Non assignée]]></fr>
+            <nl><![CDATA[Niet toegewezen]]></nl>
+            <it><![CDATA[Non assegnato]]></it>
+            <pl><![CDATA[Nieprzypisane]]></pl>
+            <es><![CDATA[Sin asignar]]></es>
+            <ea><![CDATA[Sin asignar]]></ea>
+            <pt><![CDATA[Não atribuído]]></pt>
+            <br><![CDATA[Não atribuído]]></br>
+            <ru><![CDATA[Не назначено]]></ru>
+            <uk><![CDATA[Не призначено]]></uk>
+            <cz><![CDATA[Nepřiřazeno]]></cz>
+            <hu><![CDATA[Nincs hozzárendelve]]></hu>
+            <ro><![CDATA[Neatribuit]]></ro>
+            <tr><![CDATA[Atanmamış]]></tr>
+            <fi><![CDATA[Ei sidottu]]></fi>
+            <no><![CDATA[Ikke bundet]]></no>
+            <sv><![CDATA[Obunden]]></sv>
+            <da><![CDATA[Ikke bundet]]></da>
+            <kr><![CDATA[미할당]]></kr>
+            <jp><![CDATA[未割り当て]]></jp>
+            <ct><![CDATA[未綁定]]></ct>
+            <fc><![CDATA[未绑定]]></fc>
+            <id><![CDATA[Tidak terikat]]></id>
+            <vi><![CDATA[Chưa gán]]></vi>
+        </text>
+        <text name="rf_live_key_keyboard_unbound">
+            <en><![CDATA[Keyboard unbound]]></en>
+            <de><![CDATA[Tastatur nicht belegt]]></de>
+            <fr><![CDATA[Clavier non assigné]]></fr>
+            <nl><![CDATA[Toetsenbord niet toegewezen]]></nl>
+            <it><![CDATA[Tastiera non assegnata]]></it>
+            <pl><![CDATA[Klawiatura nieprzypisana]]></pl>
+            <es><![CDATA[Teclado sin asignar]]></es>
+            <ea><![CDATA[Teclado sin asignar]]></ea>
+            <pt><![CDATA[Teclado não atribuído]]></pt>
+            <br><![CDATA[Teclado não atribuído]]></br>
+            <ru><![CDATA[Клавиатура не назначена]]></ru>
+            <uk><![CDATA[Клавіатура не призначена]]></uk>
+            <cz><![CDATA[Klávesnice neprirazena]]></cz>
+            <hu><![CDATA[Billentyuzet nincs hozzarendelve]]></hu>
+            <ro><![CDATA[Tastatura neatribuita]]></ro>
+            <tr><![CDATA[Klavye atanmamis]]></tr>
+            <fi><![CDATA[Nappaimisto ei sidottu]]></fi>
+            <no><![CDATA[Tastatur ikke bundet]]></no>
+            <sv><![CDATA[Tangentbord obundet]]></sv>
+            <da><![CDATA[Tastatur ikke bundet]]></da>
+            <kr><![CDATA[키보드 미할당]]></kr>
+            <jp><![CDATA[キーボード未割当]]></jp>
+            <ct><![CDATA[鍵盤未綁定]]></ct>
+            <fc><![CDATA[键盘未绑定]]></fc>
+            <id><![CDATA[Keyboard tidak terikat]]></id>
+            <vi><![CDATA[Ban phim chua gan]]></vi>
+        </text>
+        <text name="rf_live_key_unavailable">
+            <en><![CDATA[unavailable]]></en>
+            <de><![CDATA[nicht verfügbar]]></de>
+            <fr><![CDATA[indisponible]]></fr>
+            <nl><![CDATA[niet beschikbaar]]></nl>
+            <it><![CDATA[non disponibile]]></it>
+            <pl><![CDATA[niedostępne]]></pl>
+            <es><![CDATA[no disponible]]></es>
+            <ea><![CDATA[no disponible]]></ea>
+            <pt><![CDATA[indisponível]]></pt>
+            <br><![CDATA[indisponível]]></br>
+            <ru><![CDATA[недоступно]]></ru>
+            <uk><![CDATA[недоступно]]></uk>
+            <cz><![CDATA[nedostupné]]></cz>
+            <hu><![CDATA[nem elérhető]]></hu>
+            <ro><![CDATA[indisponibil]]></ro>
+            <tr><![CDATA[kullanılamıyor]]></tr>
+            <fi><![CDATA[ei saatavilla]]></fi>
+            <no><![CDATA[utilgjengelig]]></no>
+            <sv><![CDATA[otillgänglig]]></sv>
+            <da><![CDATA[utilgængelig]]></da>
+            <kr><![CDATA[사용 불가]]></kr>
+            <jp><![CDATA[利用不可]]></jp>
+            <ct><![CDATA[無法使用]]></ct>
+            <fc><![CDATA[不可用]]></fc>
+            <id><![CDATA[tidak tersedia]]></id>
+            <vi><![CDATA[không khả dụng]]></vi>
+        </text>
     </l10n>
 
     <!--
@@ -4414,7 +4526,9 @@
     </actions>
 
     <inputBinding>
-        <actionBinding action="IM_INCOME_REPORT" />
+        <actionBinding action="IM_INCOME_REPORT">
+            <binding device="KB_MOUSE_DEFAULT" input="KEY_rshift KEY_r" />
+        </actionBinding>
         <actionBinding action="IM_TOGGLE_HUD">
             <binding device="KB_MOUSE_DEFAULT" input="KEY_rshift KEY_i" />
         </actionBinding>

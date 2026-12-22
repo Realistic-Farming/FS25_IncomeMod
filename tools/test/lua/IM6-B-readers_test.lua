@@ -1,5 +1,5 @@
 --!text: gui/IncomeReportDialog.xml
---!load: tools/test/lua/f282_environment_model.lua, src/ReleaseGate.lua, src/settings/SettingsManager.lua, src/settings/Settings.lua, src/IncomeSystem.lua, src/EmergencyLoan.lua, src/EmergencyLoanEvent.lua, src/IncomeSchedule.lua, tools/test/lua/im6_world.lua, src/settings/SettingsHubBridge.lua, src/settings/SettingsGUI.lua, src/settings/SettingsUI.lua, src/IncomeManager.lua, src/ui/IncomeHUD.lua, src/ui/IncomeReportDialog.lua, src/gui/ImRfPdaGuest.lua
+--!load: tools/test/lua/f282_environment_model.lua, src/settings/SettingsManager.lua, src/settings/Settings.lua, src/IncomeSystem.lua, src/EmergencyLoan.lua, src/EmergencyLoanEvent.lua, src/IncomeSchedule.lua, tools/test/lua/im6_world.lua, src/settings/SettingsHubBridge.lua, src/settings/SettingsGUI.lua, src/settings/SettingsUI.lua, src/IncomeManager.lua, src/ui/IncomeHUD.lua, src/ui/IncomeReportDialog.lua, src/gui/ImRfPdaGuest.lua
 -- IM6-B-readers_test.lua - R17 / IM-6 PR B: the readers and the gated typed amount control.
 --
 -- THE ENTRY-POINT BAR: every group stands on the world of im6_world.lua (the REAL
@@ -184,12 +184,8 @@ do
     T.ok("B6 the current seasonal adjustment, never a season name", has(text, "Current seasonal adjustment: 1.2x")
         and not has(text, "Season:") and not has(text, "Autumn"), text)
     T.ok("B7 the next payment follows the host's Daily mode", has(text, "Next: End of day"), text)
-    T.ok("B8 the every-farm row is hidden while the gate is LOCKED", not has(text, "Paid to every active farm"), text)
-    local lockedH = c.hud.lastBgH
-    c.mgr.settings.experimentalSystems = true         -- this machine's own opt-in
-    local released = drawHud(c)
-    T.ok("B9 released, the HUD says the amount is paid to every active farm", has(released, "Paid to every active farm"), released)
-    T.ok("B10 and the panel grew by that row", c.hud.lastBgH > lockedH)
+    T.ok("B8 the HUD says the amount is paid to every active farm", has(text, "Paid to every active farm"), text)
+    T.ok("B9 and the panel has its height", (c.hud.lastBgH or 0) > 0)
 end
 do
     W.newHost({ payMode = DAILY, customAmount = 1000, enabled = false })
@@ -217,18 +213,16 @@ do
             dlg.multiplierText.text, dlg.seasonalText.text }, " "),
         "im_report_enabled Daily Hard $5000 5x im_report_enabled")
     T.ok("C4 the next payment follows the host's Daily mode", has(dlg.nextPaymentText.text, "midnight"), dlg.nextPaymentText.text)
-    T.eq("C5 the estimate line is hidden while the gate is LOCKED", tostring(dlg.scheduleEstimateText.visible) .. " '" .. dlg.scheduleEstimateText.text .. "'", "false ''")
-    c.mgr.settings.experimentalSystems = true
     dlg = openReport(c)
     local est = dlg.scheduleEstimateText.text
-    T.ok("C6 released: the month at this rate, gross before the loan", dlg.scheduleEstimateText.visible == true
+    T.ok("C6 the month at this rate, gross before the loan", dlg.scheduleEstimateText.visible == true
         and has(est, "Month of 3 days: 3 payments, about $18000 gross before any loan repayment."), est)
     T.ok("C7 and that the amount applies to every active farm", has(est, "every active farm"), est)
     T.ok("C8 the loan band keeps its own lines", dlg.loanStatusText ~= nil and dlg.loanForecastIncomeText ~= nil)
 end
 do
     W.newHost({ payMode = DAILY, customAmount = 1000, enabled = false }, { daysPerPeriod = 0 })
-    local c = W.newClient("c", true, { experimentalSystems = true })
+    local c = W.newClient("c", true)
     W.pump(c)
     local dlg = openReport(c)
     local est = dlg.scheduleEstimateText.text
@@ -255,15 +249,13 @@ do
     T.ok("D4 the hints are the host's difficulty, multiplier and seasonal switch",
         has(hint, "Difficulty: Hard") and has(hint, "Multiplier: 5x") and has(hint, "Seasonal: On"), hint)
     T.ok("D5 the next payment follows the host's Daily mode", has(els.rfFwMore.text, "midnight"), els.rfFwMore.text)
-    T.ok("D6 the explanation is absent while the gate is LOCKED", not has(els.rfFwMore.text, "every active farm"), els.rfFwMore.text)
-    c.mgr.settings.experimentalSystems = true
     els = pdaShow(c)
-    T.ok("D7 released: the month at this rate and every active farm",
+    T.ok("D7 the month at this rate and every active farm",
         has(els.rfFwMore.text, "Month of 3 days: 3 payments") and has(els.rfFwMore.text, "every active farm"), els.rfFwMore.text)
 end
 
 -- ══════════════════════════════════════════════════════════════════════════════
--- E. THE TYPED AMOUNT (LOCKED behind im6_income_schedule)
+-- E. THE TYPED AMOUNT
 -- ══════════════════════════════════════════════════════════════════════════════
 do
     W.newHost(HOST, { season = AUTUMN })
@@ -271,10 +263,10 @@ do
     W.pump(locked)
     W.asClient(locked)
     W.injectOn(locked)
-    T.eq("E1 locked: the Esc page has no typed amount row", W.options.im6_amount, nil)
+    T.ok("E1 the Esc page has the typed amount row", W.options.im6_amount ~= nil)
     T.ok("E2 [reached] while the pay-mode row is there", W.options.im_paymode ~= nil)
 
-    local a = W.newClient("a", true, { experimentalSystems = true })
+    local a = W.newClient("a", true)
     W.pump(a)
     W.asClient(a)
     W.injectOn(a)
@@ -310,7 +302,7 @@ do
     W.type("5000", false)
     T.eq("E11 cancelling the entry sends nothing", #a.outbox .. " " .. W.hostState(), "0 mode=2 amount=2500 rev=2 saves=1")
 
-    local p = W.newClient("player", false, { experimentalSystems = true })
+    local p = W.newClient("player", false)
     W.pump(p)
     W.asClient(p)
     W.injectOn(p)
@@ -321,7 +313,7 @@ do
 end
 do
     W.newHost({ payMode = DAILY, customAmount = 2000000 })
-    local a = W.newClient("a", true, { experimentalSystems = true })
+    local a = W.newClient("a", true)
     W.pump(a)
     W.asClient(a)
     W.injectOn(a)
@@ -339,17 +331,12 @@ do
 end
 
 -- ══════════════════════════════════════════════════════════════════════════════
--- F. THE GATE FAILS CLOSED
+-- F. THE WIRE
 -- ══════════════════════════════════════════════════════════════════════════════
 do
     W.newHost(HOST)
-    local c = W.newClient("c", true, { experimentalSystems = true })
+    local c = W.newClient("c", true)
     W.asClient(c)
-    T.eq("F1 [world] this machine opted in", tostring(IncomeSchedule.explanationReleased()), "true")
-    local live = ReleaseGate.liveOptIn
-    ReleaseGate.liveOptIn = function() return nil end
-    T.eq("F2 an opt-in that cannot be read keeps the explanation and typed control hidden", tostring(IncomeSchedule.explanationReleased()), "false")
-    ReleaseGate.liveOptIn = live
-    T.eq("F3 every event crossed the tape without a fault", W.tapeFaults, 0)
-    T.eq("F4 every request got exactly one reply", W.replyErrors, 0)
+    T.eq("F1 every event crossed the tape without a fault", W.tapeFaults, 0)
+    T.eq("F2 every request got exactly one reply", W.replyErrors, 0)
 end

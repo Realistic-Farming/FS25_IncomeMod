@@ -5,13 +5,11 @@
 -- real pure helpers (offerFromMinimum, periodGross, clockPair, isCostReady, evaluateManual,
 -- allocatePayment). Snapshot/native-event/XML behavior remains an in-game observation.
 --
---!load: src/ReleaseGate.lua, src/settings/SettingsManager.lua, src/settings/Settings.lua, src/EmergencyLoan.lua, src/EmergencyLoanEvent.lua
+--!load: src/settings/SettingsManager.lua, src/settings/Settings.lua, src/EmergencyLoan.lua, src/EmergencyLoanEvent.lua
 
 local NORMAL = Settings.DIFFICULTY_NORMAL
 local function costReadyOn()
     g_timeGuard = {}
-    ReleaseGate.isReleased = function(_id, optIn) return optIn == true end
-    ReleaseGate.liveOptIn = function() return true end
 end
 
 local function newLoan()
@@ -113,15 +111,7 @@ do
     g_timeGuard = nil
     T.ok("absent Time Guard prevents new interest", not loan:isCostReady())
     g_timeGuard = {}
-    ReleaseGate.isReleased = function() error("unavailable") end
-    T.ok("unread release predicate prevents costs", not loan:isCostReady())
-    ReleaseGate.isReleased = function() return "true" end
-    T.ok("a truthy string cannot authorize interest", not loan:isCostReady())
-    ReleaseGate.isReleased = function(_id, optIn) return optIn == true end
-    ReleaseGate.liveOptIn = function() return false end
-    T.ok("explicit opt-out costs remain off", not loan:isCostReady())
-    ReleaseGate.liveOptIn = function() return true end
-    T.ok("explicit opt-in + Time Guard can enable costs", loan:isCostReady())
+    T.ok("Time Guard present can enable costs", loan:isCostReady())
     g_timeGuard = nil
 end
 

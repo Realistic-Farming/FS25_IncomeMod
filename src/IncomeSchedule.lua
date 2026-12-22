@@ -63,7 +63,6 @@ IncomeSchedule.RESET_DEFAULTS = {
     { key = "showNotifications",   value = true },
     { key = "showHUD",             value = true },
     { key = "debugMode",           value = false },
-    { key = "experimentalSystems", value = false },
 }
 
 local function finite(v)
@@ -293,18 +292,6 @@ end
 -- =========================================================
 -- Every reader shows the host's accepted view. On a client this machine's own settings
 -- are its local defaults, not the host's schedule, so no reader reads them.
-
-IncomeSchedule.GATE = "im6_income_schedule"
-
---- The typed Esc amount control and the schedule explanation are LOCKED behind the
---- gate (brief 3.7). Fail closed: an unreadable opt-in keeps them hidden. The host
---- authority itself is never gated.
-function IncomeSchedule.explanationReleased()
-    if ReleaseGate == nil or ReleaseGate.isReleased == nil then return false end
-    local optIn = nil
-    if ReleaseGate.liveOptIn ~= nil then optIn = ReleaseGate.liveOptIn() end
-    return ReleaseGate.isReleased(IncomeSchedule.GATE, optIn) == true
-end
 
 --- The accepted view for a reader (of `mgr`, else g_IncomeManager); WAITING when there
 --- is none yet.

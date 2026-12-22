@@ -1,5 +1,5 @@
 --!text: modDesc.xml
---!load: tools/test/lua/f282_environment_model.lua, src/ReleaseGate.lua, src/settings/SettingsManager.lua, src/settings/Settings.lua, src/IncomeSystem.lua, src/EmergencyLoan.lua, src/EmergencyLoanEvent.lua, src/IncomeSchedule.lua, src/settings/SettingsHubBridge.lua, src/settings/SettingsGUI.lua, src/settings/SettingsUI.lua, src/IncomeManager.lua
+--!load: tools/test/lua/f282_environment_model.lua, src/settings/SettingsManager.lua, src/settings/Settings.lua, src/IncomeSystem.lua, src/EmergencyLoan.lua, src/EmergencyLoanEvent.lua, src/IncomeSchedule.lua, src/settings/SettingsHubBridge.lua, src/settings/SettingsGUI.lua, src/settings/SettingsUI.lua, src/IncomeManager.lua
 -- IM6-A-host_authority_test.lua - R17 / IM-6 PR A: the income schedule's host authority.
 --
 -- THE ENTRY-POINT BAR IS GROUP A, and every later group stands on it: the REAL
@@ -179,7 +179,7 @@ local function newHost(file, opts)
     return host
 end
 
-local function newClient(name, master, hubOut)
+local function newClient(name, master, hubOut, deferEventId)
     local c = { name = name, outbox = {}, console = {} }
     c.conn = { sent = {} }            -- the host's connection object for this client
     function c.conn:sendEvent(ev) self.sent[#self.sent + 1] = ev end
@@ -201,6 +201,13 @@ local function newClient(name, master, hubOut)
     end }
     clients[#clients + 1] = c
     asClient(c)
+    -- In the ordinary connected world the host's EVENT_IDS message has landed.
+    -- The deferred case below exercises the real pre-mapping join window.
+    if deferEventId then
+        IncomeScheduleEvent.eventId = nil
+    else
+        IncomeScheduleEvent.eventId = 1
+    end
     console, settingsFile = c.console, {}      -- a client's own file holds the defaults
     local savesBefore = saves
     c.mgr = IncomeManager.new(c.mission, "./", "FS25_IncomeMod")
@@ -344,13 +351,11 @@ do
     for _, d in ipairs(mod and mod.adminSettings or {}) do ids[#ids + 1] = d.id; seen[d.id] = true end
     T.eq("A15 the pay mode and amount rows are not declared", tostring(seen.payMode) .. " " .. tostring(seen.customAmount), "nil nil")
     T.eq("A16 every other row is kept", table.concat(ids, ","),
-        "enabled,difficulty,incomeMultiplier,seasonalEffects,showNotifications,showHUD,debugMode,experimentalSystems")
+        "enabled,difficulty,incomeMultiplier,seasonalEffects,showNotifications,showHUD,debugMode")
 
-    local gate = ReleaseGate.EXPERIMENTAL.im6_income_schedule
-    T.eq("A17 the IM-6 surface is registered with the brief's status", gate and gate.status,
-        "awaiting live multiplayer, player-surface and balance observations")
-    T.eq("A18 it is LOCKED without the opt-in, while the host authority above runs in every build",
-        tostring(ReleaseGate.isReleased("im6_income_schedule", false)) .. " " .. tostring(host.mgr.settings.experimentalSystems), "false false")
+    T.eq("A17 the experimental systems row is gone from the SettingsHub rows", tostring(seen.experimentalSystems), "nil")
+    T.eq("A18 the host settings carry no experimental systems field, and no console command sets one",
+        tostring(host.mgr.settings.experimentalSystems) .. " " .. tostring(host.console.IncomeSetExperimental), "nil nil")
 end
 
 -- ══════════════════════════════════════════════════════════════════════════════
@@ -491,37 +496,37 @@ end
 -- ══════════════════════════════════════════════════════════════════════════════
 local CUSTOM = { payMode = DAILY, customAmount = 5000, difficulty = Settings.DIFFICULTY_HARD, enabled = true,
                  seasonalEffects = true, incomeMultiplier = 2, showNotifications = false, showHUD = false,
-                 debugMode = true, experimentalSystems = true }
-local function allTen()
+                 debugMode = true }
+local function allNine()
     local s = host.mgr.settings
     return table.concat({ tostring(s.enabled), s.difficulty, s.payMode, s.incomeMultiplier, s.customAmount,
-        tostring(s.seasonalEffects), tostring(s.showNotifications), tostring(s.showHUD), tostring(s.debugMode),
-        tostring(s.experimentalSystems) }, " ")
+        tostring(s.seasonalEffects), tostring(s.showNotifications), tostring(s.showHUD), tostring(s.debugMode) }, " ")
 end
-local CUSTOM_TEN = "true 3 2 2 5000 true false false true true"
-local DEFAULT_TEN = "true 2 1 1 0 false true true false false"
+local CUSTOM_NINE = "true 3 2 2 5000 true false false true"
+local DEFAULT_NINE = "true 2 1 1 0 false true true false"
 do
     newHost(CUSTOM)
-    T.eq("F1 [world] the host runs a customised schedule", allTen(), CUSTOM_TEN)
+    T.eq("F1 [world] the host runs a customised schedule", allNine(), CUSTOM_NINE)
     asHost()
     local out = host.console.IncomeResetSettings()
     T.ok("F2 without confirm the console lists every default",
-        out:find("Income on, Difficulty: Normal, Pay mode: Hourly, Multiplier: 1x, Amount: the difficulty default, Seasonal effects: off, Notifications: on, HUD: on, Debug: off, Experimental systems: off", 1, true) ~= nil, out)
+        out:find("Income on, Difficulty: Normal, Pay mode: Hourly, Multiplier: 1x, Amount: the difficulty default, Seasonal effects: off, Notifications: on, HUD: on, Debug: off", 1, true) ~= nil, out)
+    T.ok("F2b and the list names no experimental systems default", out:find("xperimental", 1, true) == nil, out)
     T.ok("F3 and the resulting payment and month", out:find("Amount: $2400 per payment (the difficulty default)", 1, true) ~= nil
         and out:find("pays 72 times, about $172800", 1, true) ~= nil, out)
     T.ok("F4 and says nothing changed", out:find("Nothing changed. To apply: IncomeResetSettings confirm", 1, true) ~= nil, out)
-    T.eq("F5 an unconfirmed console Reset changes nothing", allTen() .. " " .. hostState(), CUSTOM_TEN .. " mode=2 amount=5000 rev=1 saves=0")
+    T.eq("F5 an unconfirmed console Reset changes nothing", allNine() .. " " .. hostState(), CUSTOM_NINE .. " mode=2 amount=5000 rev=1 saves=0")
     host.console.IncomeResetSettings("please")
-    T.eq("F6 any word but confirm changes nothing", allTen(), CUSTOM_TEN)
+    T.eq("F6 any word but confirm changes nothing", allNine(), CUSTOM_NINE)
 
     local a = newClient("a", true); pump(a)
     local rp = ask(a, OP.RESET_PREVIEW, "", 0, 0, false)
-    T.eq("F7 a reset preview returns the resulting view and writes nothing", rp.status .. " " .. rp.view.unit .. " " .. rp.view.payment .. " " .. allTen(),
-        "OK PER_HOUR 2400 " .. CUSTOM_TEN)
+    T.eq("F7 a reset preview returns the resulting view and writes nothing", rp.status .. " " .. rp.view.unit .. " " .. rp.view.payment .. " " .. allNine(),
+        "OK PER_HOUR 2400 " .. CUSTOM_NINE)
     local rn = ask(a, OP.RESET_APPLY, "", 0, rp.revision, false)
-    T.eq("F8 a reset apply over the wire without the confirmation is refused", rn.status .. " " .. allTen(), "CONFIRM_REQUIRED " .. CUSTOM_TEN)
+    T.eq("F8 a reset apply over the wire without the confirmation is refused", rn.status .. " " .. allNine(), "CONFIRM_REQUIRED " .. CUSTOM_NINE)
     local rs = ask(a, OP.RESET_APPLY, "", 0, rp.revision - 1, true)
-    T.eq("F9 a confirmed reset at an old revision is refused as stale", rs.status .. " " .. allTen(), "STALE_PREVIEW " .. CUSTOM_TEN)
+    T.eq("F9 a confirmed reset at an old revision is refused as stale", rs.status .. " " .. allNine(), "STALE_PREVIEW " .. CUSTOM_NINE)
 
     -- mid-day: Daily with a stale hour marker, reset to Hourly by the console
     hours(30)
@@ -530,7 +535,7 @@ do
     asHost()
     local done = host.console.IncomeResetSettings("confirm")
     T.ok("F11 the confirmed console Reset reports it", done:find("Income Mod settings reset to defaults.", 1, true) == 1, done)
-    T.eq("F12 every default restored", allTen(), DEFAULT_TEN)
+    T.eq("F12 every default restored", allNine(), DEFAULT_NINE)
     T.eq("F13 saved once, revision advanced, broadcast once", hostState() .. " " .. #broadcasts, "mode=1 amount=0 rev=2 saves=1 1")
     T.eq("F14 the live markers moved to now", markers(), "4[4]:14")
     hostFrame(MINUTE)
@@ -555,21 +560,21 @@ do
     local button = frame.menuButtonInfo[1]
     T.ok("F19 [reached] the Esc Reset button is installed on the settings frame", button ~= nil and button.inputAction == InputAction.MENU_EXTRA_1)
     button.callback()
-    T.eq("F20 pressing Reset asks the host first: nothing shown, nothing changed yet", #dialogs .. " " .. #a.outbox .. " " .. allTen(), "0 1 " .. CUSTOM_TEN)
+    T.eq("F20 pressing Reset asks the host first: nothing shown, nothing changed yet", #dialogs .. " " .. #a.outbox .. " " .. allNine(), "0 1 " .. CUSTOM_NINE)
     pump(a)
     local d = dialogs[#dialogs]
     T.ok("F21 the confirm lists every default and the result",
-        d ~= nil and d.text:find("income on, Normal difficulty, Hourly, 1x, the difficulty amount, seasonal effects off, notifications on, HUD on, debug off, experimental systems off", 1, true) ~= nil
+        d ~= nil and d.text:find("income on, Normal difficulty, Hourly, 1x, the difficulty amount, seasonal effects off, notifications on, HUD on, debug off", 1, true) ~= nil
         and d.text:find("Amount per payment: $2400 (the difficulty default).", 1, true) ~= nil, d and d.text)
     T.eq("F22 the confirm is in closure form (no target)", d and tostring(d.target), "nil")
     answer(false)
     pump(a)
-    T.eq("F23 No changes nothing", allTen() .. " " .. hostState(), CUSTOM_TEN .. " mode=2 amount=5000 rev=1 saves=0")
+    T.eq("F23 No changes nothing", allNine() .. " " .. hostState(), CUSTOM_NINE .. " mode=2 amount=5000 rev=1 saves=0")
     button.callback()
     pump(a)
     answer(true)
     pump(a)
-    T.eq("F24 Yes resets every default on the host", allTen() .. " " .. hostState(), DEFAULT_TEN .. " mode=1 amount=0 rev=2 saves=1")
+    T.eq("F24 Yes resets every default on the host", allNine() .. " " .. hostState(), DEFAULT_NINE .. " mode=1 amount=0 rev=2 saves=1")
     T.eq("F25 the client's own settings file was never written", a.mgr.settings.payMode .. " " .. a.mgr.settings.customAmount, "1 0")
 end
 
@@ -759,6 +764,24 @@ do
     T.eq("K14 once it holds a view it asks no more", #c.outbox, 0)
 end
 
+-- The event-id mapping can arrive after onMissionLoaded. The initial request must
+-- not claim a successful send; the existing timer must still deliver the view.
+do
+    newHost({ payMode = DAILY, customAmount = 5000 })
+    local c = newClient("pre-mapping", true, nil, true)
+    T.eq("K15 no event is sent before the host assigns its id", #c.outbox, 0)
+    local sent = c.mgr:requestIncomeSchedule(OP.PREVIEW, "5000", 0, 0, false, function() end)
+    T.eq("K16 a pre-mapping user request reports not sent", sent, false)
+    T.eq("K17 a pre-mapping request leaves no pending callback", next(c.mgr._schedulePending), nil)
+    T.eq("K18 no sequence is allocated for the refused send", c.mgr._scheduleSequence or 0, 0)
+    asClient(c)
+    IncomeScheduleEvent.eventId = 1
+    c.mgr:update(IncomeManager.SCHEDULE_VIEW_RETRY_MS)
+    T.eq("K19 the waiting client retries after id assignment", #c.outbox, 1)
+    pump(c)
+    T.eq("K20 the retried view reaches the client", viewOf(c).unit .. " " .. viewOf(c).amount, "PER_DAY 5000")
+end
+
 -- ══════════════════════════════════════════════════════════════════════════════
 -- L. THE RESET PREVIEW LISTS WHAT RESET WRITES
 -- ══════════════════════════════════════════════════════════════════════════════
@@ -778,7 +801,7 @@ do
     end
     local unlisted = {}
     for _, k in ipairs(order) do if not listed[k] then unlisted[#unlisted + 1] = k end end
-    T.eq("L1 [reached] the real resetToDefaults writes ten settings", #order, 10)
+    T.eq("L1 [reached] the real resetToDefaults writes nine settings", #order, 9)
     T.eq("L2 every setting Reset writes is listed in the preview", table.concat(unlisted, ","), "")
     T.eq("L3 every listed default is the value Reset writes", table.concat(mismatch, ","), "")
     T.eq("L4 the preview lists no more than Reset writes", #IncomeSchedule.RESET_DEFAULTS, #order)

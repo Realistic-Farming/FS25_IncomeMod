@@ -13,6 +13,21 @@ the repo's git history and README.
 
 ## [Unreleased]
 
+## [2.3.1.0] - 2026-12-22
+
+### Added
+- **Income report key:** the income report now opens with Right Shift + R by default. It had no default key before.
+
+### Changed
+- **Emergency loan band:** it now says when no new interest is charged because Time Guard is not installed, instead of showing a rate with no reason.
+- **Experimental Systems switch removed:** the setting and its console command are gone. The emergency loan's compounding interest (with Time Guard installed) and the typed amount control with the schedule explanation on the HUD, the income report and the settings page are now always on. A save that held the switch loads as before.
+
+### Fixed
+- **Switching income off and on again** no longer pays the hours or days it was off. The first payment after it is back on waits for the next hour or day.
+- **Settings and the payment timer** are saved with every game save, so a crash or a forced quit after a save no longer resets them, and a quit without saving no longer writes the timer of a session that was never saved next to an older save.
+- **Deleting a farm** removes its emergency loan. The next farm created with the same number no longer inherits the debt and loses part of its income to it.
+- **Multiplayer join:** the income schedule is requested once the host's event number has arrived, so the join no longer logs an "Invalid event id" error for Income Mod.
+
 ## [2.3.0.0] - 2026-10-12
 
 > **This is not a final release.** It gives everyone, testers and players, new or returning, everything we have built so far, so nobody has to wait on an old version any longer. The Realistic Farming suite is far from done: we are still building and expanding every mod, and completing it could take months, possibly a year. Expect changes and rough edges along the way, and please report anything that looks wrong.
