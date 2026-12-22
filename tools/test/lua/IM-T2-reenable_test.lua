@@ -1,5 +1,5 @@
 --!text: gui/IncomeReportDialog.xml
---!load: tools/test/lua/f282_environment_model.lua, src/ReleaseGate.lua, src/settings/SettingsManager.lua, src/settings/Settings.lua, src/IncomeSystem.lua, src/EmergencyLoan.lua, src/EmergencyLoanEvent.lua, src/IncomeSchedule.lua, tools/test/lua/im6_world.lua, src/settings/SettingsHubBridge.lua, src/settings/SettingsGUI.lua, src/settings/SettingsUI.lua, src/IncomeManager.lua, src/ui/IncomeHUD.lua, src/ui/IncomeReportDialog.lua, src/gui/ImRfPdaGuest.lua
+--!load: tools/test/lua/f282_environment_model.lua, src/settings/SettingsManager.lua, src/settings/Settings.lua, src/IncomeSystem.lua, src/EmergencyLoan.lua, src/EmergencyLoanEvent.lua, src/IncomeSchedule.lua, tools/test/lua/im6_world.lua, src/settings/SettingsHubBridge.lua, src/settings/SettingsGUI.lua, src/settings/SettingsUI.lua, src/IncomeManager.lua, src/ui/IncomeHUD.lua, src/ui/IncomeReportDialog.lua, src/gui/ImRfPdaGuest.lua
 -- IM-T2-reenable_test.lua - audit row IM-T2: turning income on again pays no catch-up.
 --
 -- Switching income off left the hour and day markers where they were, and the first poll

@@ -538,8 +538,7 @@ end
 function IncomeReportDialog:updateScheduleEstimate(view)
     local el = self.scheduleEstimateText
     if el == nil then return end
-    local lines = {}
-    if IncomeSchedule.explanationReleased() then lines = IncomeSchedule.explanationLines(view) end
+    local lines = IncomeSchedule.explanationLines(view)
     if el.setText ~= nil then el:setText(table.concat(lines, " ")) end
     if el.setVisible ~= nil then el:setVisible(#lines > 0) end
 end

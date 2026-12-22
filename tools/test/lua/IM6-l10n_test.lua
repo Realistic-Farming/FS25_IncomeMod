@@ -40,9 +40,8 @@ end
 local refLangs, refOrder = langsOf(xml:match('<text name="rf_pda_side_info_income">(.-)</text>') or "")
 T.eq("reference key carries the mod's 26 codes", #refOrder, 26)
 
--- Every im6_* key those files ask for, and which file asks. The ReleaseGate id is the
--- one im6_ string that is not a text key.
-local NOT_TEXT = { im6_income_schedule = true }
+-- Every im6_* key those files ask for, and which file asks. No im6_ string is a bare id now.
+local NOT_TEXT = {}
 local used, usedList = {}, {}
 for _, f in ipairs(ASKERS) do
     for key in (T.text[f] or ""):gmatch('"(im6_[%w_]+)"') do

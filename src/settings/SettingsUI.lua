@@ -83,19 +83,16 @@ function SettingsUI:inject()
         payModeOpt:setDisabled(self:acceptedPayMode() == nil)
     end
 
-    -- IM-6 typed amount control, LOCKED behind im6_income_schedule (brief 3.4, 3.7). Any
-    -- arrow press opens the typed entry; the host previews, the player confirms.
-    local amountOpt = nil
-    if IncomeSchedule.explanationReleased() then
-        amountOpt = UIHelper.createMultiOption(
-            layout, "im6_amount", "im6_amount",
-            { self:acceptedAmountText() },
-            1,
-            function()
-                self:onAmountSelected()
-            end
-        )
-    end
+    -- IM-6 typed amount control (brief 3.4). Any arrow press opens the typed entry; the host
+    -- previews, the player confirms.
+    local amountOpt = UIHelper.createMultiOption(
+        layout, "im6_amount", "im6_amount",
+        { self:acceptedAmountText() },
+        1,
+        function()
+            self:onAmountSelected()
+        end
+    )
 
     -- Difficulty: Easy / Normal / Hard
     local diffOpt = UIHelper.createMultiOption(
@@ -375,7 +372,7 @@ function SettingsUI:onResetSelected()
                 self:refreshUI()
             end)
         end, nil,
-        text("im6_reset_list", "A full Reset returns every Income Mod setting to its default: income on, Normal difficulty, Hourly, 1x, the difficulty amount, seasonal effects off, notifications on, HUD on, debug off, experimental systems off.")
+        text("im6_reset_list", "A full Reset returns every Income Mod setting to its default: income on, Normal difficulty, Hourly, 1x, the difficulty amount, seasonal effects off, notifications on, HUD on, debug off.")
             .. "\n\n" .. text("im6_reset_after", "Afterwards:") .. "\n" .. SettingsUI.describeSchedule(preview.view)
             .. "\n\n" .. text("im6_reset_question", "Reset every setting now?"),
         text("im6_title", "Income schedule"))
@@ -413,7 +410,7 @@ end
 --- value, so nothing is lowered unasked.
 function SettingsUI:onAmountSelected()
     local mgr = g_IncomeManager
-    if mgr == nil or mgr.requestIncomeSchedule == nil or not IncomeSchedule.explanationReleased() then return end
+    if mgr == nil or mgr.requestIncomeSchedule == nil then return end
     local view = IncomeSchedule.readerView()
     if view.paymentState == IncomeSchedule.STATE.WAITING or view.canEdit == false then
         self:refreshUI()

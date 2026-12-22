@@ -22,7 +22,7 @@
 -- What this bar does NOT prove: engine stream framing, a real client joining mid-load,
 -- and the readiness field's meaning (items 2 to 6 are PR-B). The TESTING row.
 --
---!load: src/ReleaseGate.lua, src/settings/SettingsManager.lua, src/settings/Settings.lua, src/EmergencyLoan.lua, src/EmergencyLoanEvent.lua, src/IncomeManager.lua, src/ui/IncomeReportDialog.lua
+--!load: src/settings/SettingsManager.lua, src/settings/Settings.lua, src/EmergencyLoan.lua, src/EmergencyLoanEvent.lua, src/IncomeManager.lua, src/ui/IncomeReportDialog.lua
 
 local saved = { g_IncomeManager = g_IncomeManager, g_i18n = g_i18n }
 g_i18n = { getText = function(_, k) return k end, formatMoney = function(_, v) return "$" .. tostring(math.floor((v or 0) + 0.5)) end }

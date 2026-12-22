@@ -14,7 +14,7 @@
 -- what was written into it), the engine hook points, Utils.appendedFunction, and a HUD stub
 -- that counts saveLayout calls.
 --
---!load: tools/test/lua/im113_engine_model.lua, src/ReleaseGate.lua, src/settings/SettingsManager.lua, src/settings/Settings.lua, src/IncomeSystem.lua, src/EmergencyLoan.lua, src/EmergencyLoanDebtStorage.lua, src/IncomeManager.lua, src/main.lua
+--!load: tools/test/lua/im113_engine_model.lua, src/settings/SettingsManager.lua, src/settings/Settings.lua, src/IncomeSystem.lua, src/EmergencyLoan.lua, src/EmergencyLoanDebtStorage.lua, src/IncomeManager.lua, src/main.lua
 
 local E = Im113Engine
 

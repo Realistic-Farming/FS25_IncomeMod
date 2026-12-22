@@ -549,10 +549,8 @@ function ImRfPdaGuest._paintShow(container, lightOnly)
             tr("im_rf_pda_lbl_recent", "Recent ring"), formatMoney(total), formatMoney(avg), n, HISTORY_CAP)
     end
     moreParts[#moreParts + 1] = tr("im_rf_pda_cap_note", "System keeps last 10 payments only (true data cap).")
-    -- IM-6, LOCKED behind im6_income_schedule: the month at this rate and every active farm.
-    if IncomeSchedule.explanationReleased() then
-        for _, line in ipairs(IncomeSchedule.explanationLines(view)) do moreParts[#moreParts + 1] = line end
-    end
+    -- IM-6: the month at this rate and every active farm.
+    for _, line in ipairs(IncomeSchedule.explanationLines(view)) do moreParts[#moreParts + 1] = line end
     setText(moreEl, table.concat(moreParts, "  ·  "))
     setText(hintEl, optionalHint(s))
 

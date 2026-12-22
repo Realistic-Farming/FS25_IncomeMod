@@ -5,15 +5,13 @@
 -- sizing, the interest-first payment helper with exact fractional payoff, the native
 -- clock-pair contract, grant/redraw/never-stacked, and the MP->SP pooling remap.
 --
---!load: src/settings/SettingsManager.lua, src/settings/Settings.lua, src/ReleaseGate.lua, src/EmergencyLoan.lua
+--!load: src/settings/SettingsManager.lua, src/settings/Settings.lua, src/EmergencyLoan.lua
 
 local NORMAL = Settings.DIFFICULTY_NORMAL
 
--- Cost-ready environment: Time Guard present + release lock opted in.
+-- Cost-ready environment: Time Guard present.
 local function costReadyOn()
     g_timeGuard = {}
-    ReleaseGate.isReleased = function(_id, optIn) return optIn == true end
-    ReleaseGate.liveOptIn = function() return true end
 end
 local function costReadyOff() g_timeGuard = nil end
 
@@ -53,28 +51,20 @@ do
     g_server = nil; costReadyOff()
 end
 
--- ── Release gate: NO fail-open ───────────────────────────────────────────────
+-- ── Cost readiness: NO fail-open ─────────────────────────────────────────────
 do
     local loan = newLoan(NORMAL)
     g_timeGuard = nil
     T.ok("no Time Guard => cost not ready", not loan:isCostReady())
     g_timeGuard = {}
-    ReleaseGate.isReleased = function() error("unreadable") end
-    T.ok("a throwing release decision => cost not ready", not loan:isCostReady())
-    ReleaseGate.isReleased = function() return "true" end
-    T.ok("a truthy non-boolean => cost not ready", not loan:isCostReady())
-    ReleaseGate.isReleased = function(_id, optIn) return optIn == true end
-    ReleaseGate.liveOptIn = function() return false end
-    T.ok("released but opted out => cost not ready", not loan:isCostReady())
-    ReleaseGate.liveOptIn = function() return true end
-    T.ok("released + opted in + Time Guard => cost ready", loan:isCostReady())
+    T.ok("Time Guard present => cost ready", loan:isCostReady())
 
     -- onInterestSettle charges NOTHING when cost is not ready (debt still stands).
     g_server = {}
     g_timeGuard = nil
     local l2 = newLoan(NORMAL); l2.debts[1] = { principal = 10000, accruedInterest = 0, drawCount = 1, active = true }
     l2:onInterestSettle(1, { boundariesCrossed = 3 })
-    T.eq("locked cost accrues no interest; posted debt stands", l2:getOutstanding(1), 10000)
+    T.eq("no Time Guard: no interest accrues; the posted debt stands", l2:getOutstanding(1), 10000)
     g_server = nil; costReadyOff()
 end
 
