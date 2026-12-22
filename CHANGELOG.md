@@ -20,6 +20,7 @@ the repo's git history and README.
 
 ### Changed
 - **Emergency loan band:** it now says when no new interest is charged because Time Guard is not installed, instead of showing a rate with no reason.
+- **Experimental Systems switch removed:** the setting and its console command are gone. The emergency loan's compounding interest (with Time Guard installed) and the typed amount control with the schedule explanation on the HUD, the income report and the settings page are now always on. A save that held the switch loads as before.
 
 ### Fixed
 - **Switching income off and on again** no longer pays the hours or days it was off. The first payment after it is back on waits for the next hour or day.
