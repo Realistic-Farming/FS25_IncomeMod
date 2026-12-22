@@ -63,3 +63,9 @@
 - [x] `src/IncomeSystem.lua` `update`: while income is off it records `_wasDisabled`; the first poll with income on rebases every marker through `rebaseForScheduleChange` (new optional reason text for the log line) and clears the flag. Bar `IM-T2-reenable_test.lua`; battery `tools/test/mutate_imt2_reenable.py`, 12 of 12.
 - [x] In game (hourly, field door): 6 of 6 on the branch, 2 of 6 on development. [~] Owed: daily, multiplayer.
 - [ ] Known gap: a change of `enabled` made and undone between two polls leaves the markers as they were; polls run every frame, so nothing is lost there.
+
+## 2026-12-22: the settings and the payment timer are written when the game saves (issue #113)
+
+- [x] `src/main.lua`: the settings, the payment timer, the HUD layout and the emergency debt are written in the `FSCareerMissionInfo.saveToXMLFile` hook (the old `Mission00.saveToXMLFile` hook never ran). `IncomeManager:delete` writes nothing. Bar `IM113-career_save_writes_state_test.lua`; battery `tools/test/mutate_im113.py`, 10 of 10.
+- [~] Owed: in-game check (save, reload, both files in the new folder), multiplayer and a dedicated server.
+- [ ] Known gap: issue #112 (the debt is forgiven when the mod is absent for one save) is a separate decision and not part of this.
