@@ -13,8 +13,19 @@ the repo's git history and README.
 
 ## [Unreleased]
 
+## [2.3.1.0] - 2026-12-22
+
+### Added
+- **Income report key:** the income report now opens with Right Shift + R by default. It had no default key before.
+
+### Changed
+- **Emergency loan band:** it now says when no new interest is charged because Time Guard is not installed, instead of showing a rate with no reason.
+
 ### Fixed
-- On multiplayer join, wait for the host-assigned Income schedule event ID before sending the initial view request; the existing retry obtains the view once event registration completes.
+- **Switching income off and on again** no longer pays the hours or days it was off. The first payment after it is back on waits for the next hour or day.
+- **Settings and the payment timer** are saved with every game save, so a crash or a forced quit after a save no longer resets them, and a quit without saving no longer writes the timer of a session that was never saved next to an older save.
+- **Deleting a farm** removes its emergency loan. The next farm created with the same number no longer inherits the debt and loses part of its income to it.
+- **Multiplayer join:** the income schedule is requested once the host's event number has arrived, so the join no longer logs an "Invalid event id" error for Income Mod.
 
 ## [2.3.0.0] - 2026-10-12
 
