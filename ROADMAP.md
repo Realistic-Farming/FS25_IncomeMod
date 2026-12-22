@@ -77,3 +77,10 @@
 - [x] Tests: new bar `IM113-career_save_writes_state_test.lua` (25 rows, driven from the real `main.lua`; 16 fail on `development`), engine model `im113_engine_model.lua`, battery `tools/test/mutate_im113.py` (10 of 10 killed).
 - [~] Not proved in game: a save, then a reload, with both files in the new folder (see the TESTING row). Multiplayer and a dedicated server not run.
 - [ ] Known gap: a settings change between two saves is still written at once, into the folder of the last save; the next save writes it again into the new folder.
+
+## 2026-12-22: a deleted farm takes its emergency loan with it (issue #111)
+
+- [x] The loan was kept by farm id and nothing reacted to a farm being deleted. The game frees the id and gives the lowest free id to the next new farm, so that farm inherited the debt, the interest and the draw history, and lost a share of every payout to a loan it never took; the deleted farm's own debt was never repaid. Now `EmergencyLoan:onFarmDeleted` drops the record and its interest accrual when the game announces `FARM_DELETED` (the manager subscribes on the server when the mission has loaded and unsubscribes when it ends; a message for a farm that is still in the game changes nothing). On load, `EmergencyLoan:dropMissingFarms` drops the loan of a farm that is not in the game any more (a farm deleted while the mod was absent, or before this change), and only when the farm list is there to ask. Design origin none.
+- [x] Tests: new bar `IM111-farm_deleted_drops_loan_test.lua` (31 rows, driven from the real `main.lua` hooks, the real career save and the engine's own delete order; 12 fail on `development`), world model `im111_world.lua`, battery `tools/test/mutate_im111.py` (11 of 11 killed).
+- [~] Not proved in game: deleting a farm on a dedicated server and creating the next one (see the TESTING row).
+- [ ] Not changed: a farm merged into another by the multiplayer to single player conversion keeps its existing handling (`remapMergedFarms`), which runs before the load drop.
