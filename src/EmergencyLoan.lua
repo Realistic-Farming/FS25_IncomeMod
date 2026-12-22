@@ -787,6 +787,46 @@ function EmergencyLoan:retireDebt(farmId, d)
     self:unregisterInterestAccrual(farmId)
 end
 
+--- A farm was deleted: its loan goes with it, the record and the interest accrual. The game
+--- frees the farm id and hands the lowest free id to the next new farm, which would otherwise
+--- inherit the debt, the interest and the draw history (the escalation reads drawCount) and
+--- lose a share of every payout to a loan it never took. retireDebt keeps the record of a
+--- paid-off line because the same farm may borrow again; here the farm itself is gone, so the
+--- record goes too. Server only.
+---@param farmId number
+---@return boolean dropped
+function EmergencyLoan:onFarmDeleted(farmId)
+    if g_server == nil then return false end
+    if self.debts[farmId] == nil then return false end
+    self.debts[farmId] = nil
+    self:unregisterInterestAccrual(farmId)
+    Logging.info("Income Mod: Emergency loan of deleted farm %s dropped", tostring(farmId))
+    return true
+end
+
+--- Drop the loans of farms that are not in the game any more: a farm deleted while this mod
+--- was absent, or before the loan followed the farm. `farmExists(farmId)` answers for one id;
+--- only an answer of false drops a loan, so a debt is never dropped when the answer cannot be
+--- given. Server only.
+---@param farmExists function|nil
+---@return number dropped
+function EmergencyLoan:dropMissingFarms(farmExists)
+    if g_server == nil or type(farmExists) ~= "function" then return 0 end
+    local gone = {}
+    for farmId in pairs(self.debts) do
+        if type(farmId) == "number" and farmExists(farmId) == false then
+            gone[#gone + 1] = farmId
+        end
+    end
+    table.sort(gone)
+    for _, farmId in ipairs(gone) do
+        self.debts[farmId] = nil
+        self:unregisterInterestAccrual(farmId)
+        Logging.info("Income Mod: Emergency loan of farm %s dropped, the farm is not in the game", tostring(farmId))
+    end
+    return #gone
+end
+
 --- RSF-F309 item 5: the terms a borrow quote is bound to, beside amount, revision,
 --- readiness and cash. These are the inputs computeOffer depends on that can change
 --- between the quote and its acceptance without the debt revision moving: the period

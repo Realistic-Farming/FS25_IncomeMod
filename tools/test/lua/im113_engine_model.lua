@@ -70,6 +70,24 @@ function XmlMt:delete() end
 local function getter(default) return function(self, key, d) local v = self.values[key]; if v == nil then return d end return v end end
 XmlMt.getInt, XmlMt.getBool, XmlMt.getString, XmlMt.getFloat = getter(), getter(), getter(), getter()
 function XmlMt:hasProperty(key) return self.values[key] ~= nil end
+-- XMLFile:iterate(base, fn(index, key)): base(0), base(1), ... while a key under it exists.
+function XmlMt:iterate(base, fn)
+    local i = 0
+    while true do
+        local key = string.format("%s(%d)", base, i)
+        local found = false
+        for k in pairs(self.values) do
+            local nextChar = k:sub(#key + 1, #key + 1)
+            if k:sub(1, #key) == key and (nextChar == "" or nextChar == "." or nextChar == "#") then
+                found = true
+                break
+            end
+        end
+        if not found then break end
+        fn(i, key)
+        i = i + 1
+    end
+end
 
 XMLFile = {}
 function XMLFile.create(_name, path, _root)
@@ -82,6 +100,7 @@ function XMLFile.load(_name, path)
     for k, v in pairs(d) do copy[k] = v end
     return setmetatable({ path = path, values = copy }, XmlMt)
 end
+function XMLFile.loadIfExists(name, path, _root) return XMLFile.load(name, path) end
 function fileExists(path) return Im113Engine.disk[path] ~= nil end
 function getUserProfileAppPath() return nil end
 function createFolder() end

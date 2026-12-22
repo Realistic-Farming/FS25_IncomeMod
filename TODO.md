@@ -69,3 +69,8 @@
 - [x] `src/main.lua`: the settings, the payment timer, the HUD layout and the emergency debt are written in the `FSCareerMissionInfo.saveToXMLFile` hook (the old `Mission00.saveToXMLFile` hook never ran). `IncomeManager:delete` writes nothing. Bar `IM113-career_save_writes_state_test.lua`; battery `tools/test/mutate_im113.py`, 10 of 10.
 - [~] Owed: in-game check (save, reload, both files in the new folder), multiplayer and a dedicated server.
 - [ ] Known gap: issue #112 (the debt is forgiven when the mod is absent for one save) is a separate decision and not part of this.
+
+## 2026-12-22: a deleted farm takes its emergency loan with it (issue #111)
+
+- [x] `EmergencyLoan:onFarmDeleted` (on `FARM_DELETED`, subscribed by `IncomeManager`) and `EmergencyLoan:dropMissingFarms` (at load, only with a farm list to ask) drop the loan and the interest accrual of a farm that is gone, so the next farm with that id starts clean. Bar `IM111-farm_deleted_drops_loan_test.lua`; battery `tools/test/mutate_im111.py`, 11 of 11.
+- [~] Owed: in-game check on a dedicated server (delete a farm that has a loan, create a new one, see its payout untouched).
