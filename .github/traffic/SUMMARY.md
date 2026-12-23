@@ -1,7 +1,7 @@
 # Repository Traffic Dashboard
 
-**Last updated:** 2026-12-22T12:14:04Z
-**Days tracked:** 202 | **Download snapshots:** 675 (hourly)
+**Last updated:** 2026-12-23T18:19:01Z
+**Days tracked:** 203 | **Download snapshots:** 679 (hourly)
 
 ---
 
@@ -11,10 +11,10 @@
 
 | Metric | 14-Day Total | Unique |
 |--------|-------------|--------|
-| Page Views | 82 | 62 |
-| Git Clones | 211 | 98 |
+| Page Views | 87 | 61 |
+| Git Clones | 283 | 125 |
 
-> **Engagement:** 1.3 pages per visitor (14-day avg)
+> **Engagement:** 1.4 pages per visitor (14-day avg)
 
 ---
 
@@ -30,9 +30,9 @@
 
 ![Conversion](charts/conversion.png)
 
-> **14-day conversion:** 559 of 62 visitors cloned or downloaded (**901.6%**)
+> **14-day conversion:** 592 of 61 visitors cloned or downloaded (**970.4%**)
 >
-> Unique cloners: 98 | Release downloads: 461
+> Unique cloners: 125 | Release downloads: 467
 
 ---
 
@@ -42,9 +42,9 @@
 
 | Channel | Count |
 |---------|-------|
-| Zip Downloads | 461 |
-| Git Clones (14-day) | 211 |
-| **Total Acquisitions** | **672** |
+| Zip Downloads | 467 |
+| Git Clones (14-day) | 283 |
+| **Total Acquisitions** | **750** |
 
 ---
 
@@ -54,8 +54,8 @@
 
 | Source | Views | Unique |
 |--------|-------|--------|
-| github.com | 25 | 22 |
-| Google | 16 | 16 |
+| github.com | 26 | 22 |
+| Google | 17 | 17 |
 | realisticfarming.com | 3 | 3 |
 | yandex.ru | 3 | 3 |
 | Bing | 2 | 2 |
@@ -80,16 +80,16 @@
 
 | Page | Views | Unique |
 |------|-------|--------|
-| `/Realistic-Farming/FS25_IncomeMod` | 56 | 51 |
+| `/Realistic-Farming/FS25_IncomeMod` | 56 | 50 |
+| `/Realistic-Farming/FS25_IncomeMod/releases` | 8 | 8 |
 | `/Realistic-Farming/FS25_IncomeMod/releases/tag/v2.3.0.0` | 8 | 6 |
-| `/Realistic-Farming/FS25_IncomeMod/releases` | 7 | 7 |
+| `/Realistic-Farming/FS25_IncomeMod/releases/tag/v2.3.1.0` | 3 | 2 |
 | `/Realistic-Farming/FS25_IncomeMod/commit/1ef87f10e4b03eaf28d191b774568ba9230b4b8a` | 2 | 2 |
+| `/Realistic-Farming/FS25_IncomeMod/commits` | 2 | 2 |
 | `/Realistic-Farming/FS25_IncomeMod/blob/main/CHANGELOG.md` | 1 | 1 |
 | `/Realistic-Farming/FS25_IncomeMod/blob/main/TODO.md` | 1 | 1 |
-| `/Realistic-Farming/FS25_IncomeMod/commits` | 1 | 1 |
 | `/Realistic-Farming/FS25_IncomeMod/compare/v2.0.0.4...v2.1.0.0` | 1 | 1 |
 | `/Realistic-Farming/FS25_IncomeMod/compare/v2.2.0.0...v2.3.0.0` | 1 | 1 |
-| `/Realistic-Farming/FS25_IncomeMod/issues/58` | 1 | 1 |
 
 ---
 
